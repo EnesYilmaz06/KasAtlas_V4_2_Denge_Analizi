@@ -1,0 +1,12 @@
+KASATLAS V4.2 – KULLANIM
+
+1. KasAtlas.html dosyasını Chrome/Edge ile aç. İnternet veya kurulum gerekmez.
+2. Antrenman ekle, sonuç bölümünde "06 / Kas Grubu Denge Analizi" kartına bak.
+3. "Mevcut antrenman" seçiliyken açık hareketler karşılaştırılır.
+4. "Son 7 kayıtlı antrenman" seçeneği geçmişte kaydedilen son 7 seansı hesaplar. Taslağı çift saymaz.
+5. Beş kas çifti için yüzdeler yalnızca ikili grup içindeki yük payıdır; tüm vücuttaki oran değildir.
+6. %40-%60 "yükler yakın" eşik kuralıdır, biyolojik ideal değildir.
+7. Statik Farmer's Hold yükü yalnızca model eşdeğeridir.
+8. Önceki sürüm verileri için V4.1 içinden JSON yedek alıp V4.2'de içe aktarabilirsin. Aynı dosya/orijin altında depolama davranışı tarayıcıya göre değişebilir.
+
+Dosya tamamen çevrimdışı çalışır. Ölçümler EMG veya tıbbi sonuç değildir.

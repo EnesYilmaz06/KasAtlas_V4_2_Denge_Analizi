@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b111b">
+  <meta name="description" content="KasAtlas: antrenman yükü, göreli kas katılımı ve tahmini kalori analizi.">
+  <title>KasAtlas • Antrenman Analiz Stüdyosu</title>
+  <style>
+:root{color-scheme:dark;--bg:#0b111b;--sidebar:#0b121b;--surface:#131e2b;--surface-2:#182433;--surface-3:#1e2d3e;--border:#263444;--border-soft:#20303e;--text:#f2f7f6;--muted:#8e9faf;--soft:#627687;--accent:#beef6f;--accent-dark:#8bcf49;--cyan:#6bd9d6;--amber:#ffbd72;--violet:#b09df7;--red:#ff7f8a;--shadow:0 10px 46px rgba(0,0,0,.12);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-synthesis:none}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-size:14px}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button:disabled{opacity:.4;cursor:not-allowed}a{color:var(--accent)}h1,h2,p{margin-top:0}h2{font-size:19px;font-weight:700;letter-spacing:-.5px;margin:6px 0}small{font-size:11px}input,select{width:100%;min-width:0;border:1px solid #314052;background:#101b27;color:var(--text);height:43px;border-radius:10px;padding:0 12px;outline:none;transition:border-color .16s,background .16s}input:focus,select:focus{border-color:var(--accent);background:#142331}input::placeholder{color:#6f8190}select{cursor:pointer}select option{background:#152231;color:#f2f7f6}.app-shell{min-height:100vh}.sidebar{width:250px;position:fixed;inset:0 auto 0 0;background:var(--sidebar);border-right:1px solid var(--border-soft);padding:30px 17px 18px;display:flex;flex-direction:column;z-index:30}.sidebar-brand{display:flex;align-items:center;gap:11px;padding:0 9px 48px}.brand-icon{display:grid;place-items:center;width:43px;height:43px;border:1px solid #8bb84d;border-radius:12px;background:#273a2c;color:var(--accent)}.brand-label{font-size:20px;font-weight:850;letter-spacing:1px;white-space:nowrap}.brand-label>span{color:var(--accent)}.brand-label small{display:block;color:#7f9a8e;letter-spacing:1.5px;font-size:8.2px;font-weight:800;margin-top:3px}.side-caption{padding:0 16px 15px;font-size:10px;letter-spacing:1.9px;color:#677f8f;font-weight:800}.sidebar-nav{display:flex;flex-direction:column;gap:6px}.nav-link{width:100%;padding:14px 14px;display:flex;align-items:center;gap:12px;text-align:left;background:transparent;border:1px solid transparent;color:#98a9b7;border-radius:11px;font-weight:580;font-size:12.5px;transition:all .16s}.nav-link:hover{background:#182530;color:#f4f7f7}.nav-link.active{color:var(--accent);background:#243427;border-color:#435b37}.nav-ic{font-size:22px;line-height:16px;min-width:20px;text-align:center}.nav-arrow{margin-left:auto;color:#647c7f;font-size:20px;font-weight:400}.sidebar-bottom{margin-top:auto}.privacy-card{border:1px solid #2b4539;background:linear-gradient(150deg,#1b2d2a,#18252d);border-radius:15px;padding:16px 14px;display:flex;flex-direction:column;gap:9px}.privacy-mark{width:30px;height:30px;background:#34492e;color:var(--accent);display:grid;place-items:center;border-radius:9px;font-size:18px}.privacy-card strong{font-size:12px;line-height:1.5}.privacy-card span{font-size:11px;color:#93aaa2;line-height:1.6}.side-version{display:flex;align-items:center;gap:7px;color:#778c99;font-size:10px;letter-spacing:.8px;margin:26px 7px 6px}.side-version>span:last-child{margin-left:auto;font-size:11px}.online-dot,.green-pulse{width:7px;height:7px;display:inline-block;border-radius:50%;background:#bbef6d;box-shadow:0 0 0 3px rgba(190,239,111,.09)}.main-area{margin-left:250px;min-height:100vh}.topbar{height:70px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #202c39;padding:0 37px;background:rgba(13,20,31,.95)}.top-left,.top-right{display:flex;align-items:center;gap:19px}.breadcrumb{font-size:11px;color:#7b8d9a;font-weight:730;letter-spacing:1px}.breadcrumb>span{color:#526371;margin:0 10px}.breadcrumb>strong{color:#d8e3e6;font-weight:600;letter-spacing:0}.offline-badge{font-size:11px;color:#a6c2ad;display:flex;gap:9px;align-items:center;padding:8px 11px;background:#192e25;border:1px solid #2a4936;border-radius:20px}.avatar{height:34px;width:34px;background:linear-gradient(145deg,#678a5c,#304b3b);border:1px solid #789460;border-radius:10px;display:grid;place-items:center;color:#e4fbd4;font-size:12px;font-weight:850}.mobile-menu{display:none;background:none;color:white;border:0;font-size:23px}.page-wrapper{max-width:1620px;margin:auto;padding:36px 38px 18px}.view-hidden{display:none}.page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:0 0 26px}.eyebrow,.section-index{color:#9ed264;letter-spacing:1.6px;font-size:10px;font-weight:850}.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:13px}.eyebrow-dash{display:inline-block;background:var(--accent);width:21px;height:2px}.page-heading h1{font-size:clamp(30px,3vw,43px);letter-spacing:-1.7px;line-height:1.16;font-weight:770;margin:0 0 12px}.page-heading h1 em{color:var(--accent);font-style:normal}.page-heading p{color:var(--muted);font-size:13px;line-height:1.6;margin:0;max-width:620px}.heading-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}.btn{display:inline-flex;gap:9px;align-items:center;justify-content:center;padding:0 17px;height:42px;border-radius:10px;font-weight:730;font-size:12px;white-space:nowrap;transition:all .15s;border:1px solid var(--border);background:var(--surface-2);color:var(--text)}.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}.btn-quiet{background:#1a2532;color:#c4d2d9}.btn-primary{background:var(--accent);border-color:var(--accent);color:#18241c;box-shadow:0 5px 24px #b6ee6e18}.btn-primary:hover{background:#d1fc87}.notice-strip{display:flex;align-items:center;justify-content:space-between;border:1px solid #425d38;background:#202e25;color:#bfcbb9;padding:12px 17px;border-radius:11px;font-size:12px;line-height:1.6;margin-bottom:22px}.notice-strip strong{color:#dff6be}.notice-icon{color:var(--accent);font-size:18px;margin-right:8px}.text-button{border:0;background:transparent;color:#9bb693;font-size:16px}.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}.metric-card{position:relative;overflow:hidden;background:#141f2b;border:1px solid #263747;border-radius:16px;min-height:147px;padding:21px 22px}.metric-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#91a2ae;letter-spacing:1.1px;font-size:10px;font-weight:800}.metric-symbol{color:var(--accent);font-size:24px;line-height:14px;font-weight:400}.metric-symbol.amber{color:var(--amber)}.metric-symbol.sky{color:var(--cyan)}.metric-symbol.violet{color:var(--violet)}.metric-line{display:flex;gap:8px;align-items:baseline;margin:17px 0 9px}.metric-line strong{font-size:32px;letter-spacing:-1.2px;font-variant-numeric:tabular-nums;line-height:1;font-weight:770}.metric-line span{color:#97a6b0;font-size:12px;font-weight:630}.metric-footer{color:#748897;font-size:11px}.metric-glow{height:70px;width:80px;position:absolute;right:-35px;bottom:-45px;filter:blur(33px);opacity:.25}.metric-glow.green{background:#bbef6a}.metric-glow.orange{background:#ffc172}.metric-glow.blue{background:#68d7e5}.metric-glow.purple{background:#aa9aff}.studio-grid{display:grid;grid-template-columns:minmax(350px,.93fr) minmax(420px,1.07fr);gap:19px;align-items:start}.left-column,.right-column{display:flex;flex-direction:column;gap:19px;min-width:0}.panel{background:var(--surface);border:1px solid var(--border);border-radius:17px;box-shadow:var(--shadow);padding:23px 24px}.panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:22px}.panel-heading p{color:var(--muted);font-size:12px;margin:7px 0 0;line-height:1.45}.heading-glyph{font-size:25px;color:#a0b2b7;line-height:1}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:8px;min-width:0}.field>span{color:#c8d5da;font-size:11px;font-weight:690}.field>span small{color:#6e8591;font-weight:500;margin-left:3px}.full-field{margin-top:15px}.field-footnote{font-size:10.7px;color:#7893a0;line-height:1.65;margin-top:15px}.form-four{display:grid;grid-template-columns:.67fr .79fr 1.2fr 1.23fr;gap:10px;margin-top:17px}.form-four .field>span{font-size:10px;white-space:nowrap}.form-four input{padding-left:10px;padding-right:8px}.form-helper{margin:13px 0 14px;color:#7f94a0;font-size:10.5px}.btn-add{width:100%;justify-content:flex-start;border:1px dashed #567a44;background:#23382c;color:#d6f8b3;font-weight:710}.btn-add>span:first-child{font-size:18px}.button-chevron{margin-left:auto;font-size:18px}.btn-add:hover{background:#2d4735}.queue-heading{margin-bottom:17px}.queue-count{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;min-width:25px;height:24px;padding:0 6px;border-radius:8px;background:#2c4031;color:var(--accent);font-size:11px;margin-left:5px}.mini-button{background:#202d3b;border:1px solid #354454;color:#a7b7c0;border-radius:8px;padding:6px 11px;font-size:11px}.mini-button:hover{border-color:var(--red);color:var(--red)}.session-name-field{margin-bottom:17px}.exercise-list{display:flex;flex-direction:column;gap:9px}.exercise-item{padding:13px 13px 12px;background:#192635;border:1px solid #2b3a4c;border-radius:12px}.exercise-item-top{display:flex;gap:9px;align-items:center;margin-bottom:12px}.exercise-num{border-radius:8px;background:#304234;color:var(--accent);height:29px;width:29px;flex-shrink:0;display:grid;place-items:center;font-size:12px;font-weight:760}.exercise-name{min-width:0;display:block;font-weight:730;font-size:12px;line-height:1.4}.exercise-sub{font-size:10.5px;color:#7e96a7;margin-top:3px}.exercise-trash{width:27px;height:27px;display:grid;place-items:center;margin-left:auto;border:0;background:transparent;color:#9ca8b5;border-radius:7px;font-size:16px}.exercise-trash:hover{background:#3d2b32;color:#ff8b91}.exercise-inputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.exercise-inputs label{display:flex;flex-direction:column;gap:5px;color:#7f93a4;font-size:10px}.exercise-inputs input{height:33px;padding:4px 8px;font-size:12px;background:#101b27}.item-footer{font-size:10px;color:#8aa1aa;display:flex;justify-content:space-between;margin-top:9px}.queue-summary{display:flex;align-items:center;justify-content:space-between;margin-top:17px;color:#8a9ba9;font-size:11px}.inline-action{border:0;color:var(--accent);background:transparent;font-size:11px;font-weight:750}.inline-action span{font-size:17px}.empty-state{display:grid;place-items:center;text-align:center;padding:36px 10px;color:#93a4b0;font-size:12px;line-height:1.65}.empty-state-icon{font-size:30px;display:block;margin-bottom:12px;color:var(--accent)}.empty-state strong{color:#d1dedf;font-size:14px}.visualization-panel{padding-bottom:15px;overflow:hidden}.viz-heading{margin-bottom:6px}.experimental-pill{background:#263e34;border:1px solid #425b45;padding:6px 10px;color:#aadd8a;border-radius:30px;font-size:9px;white-space:nowrap;letter-spacing:1px;font-weight:820}.body-illustrations{display:flex;align-items:flex-start;justify-content:space-around;gap:20px;background:radial-gradient(ellipse 55% 65% at 50% 55%,rgba(120,68,36,.26),transparent);margin:5px -3px 0}.figure-container{width:min(48%,285px);text-align:center;min-width:0}.figure-label{font-size:10px;color:#7f96a7;font-weight:780;letter-spacing:1.4px;margin:9px 0 6px}.body-svg{display:block;width:100%;height:400px;overflow:visible;filter:drop-shadow(0 8px 15px rgba(0,0,0,.12))}.body-outline{fill:#263244;stroke:#647589;stroke-width:1.5;stroke-linejoin:round}.muscle-shape{fill:#3a4654;stroke:#15202c;stroke-width:1.6;stroke-linejoin:round;transition:fill .25s,stroke .25s}.muscle-shape:hover{stroke:#f7e5bb;stroke-width:2.3}.body-base{fill:url(#baseSilhouette);stroke:#63748a;stroke-width:1.35;stroke-linejoin:round}.body-secondary{fill:#283346;stroke:#62748a;stroke-width:1.2}.face-detail,.bone-line{fill:none;stroke:#728094;stroke-width:1.3;stroke-linecap:round}.muscle-contour{fill:none;stroke:#111a27;stroke-width:1.1;opacity:.48;pointer-events:none}.detail-line{fill:none;stroke:#0f1d2a;stroke-width:1.2;opacity:.9}.heat-legend{display:flex;align-items:center;justify-content:center;gap:11px;margin-top:2px;color:#8499a7;letter-spacing:1px;font-size:9px;font-weight:770}.heat-gradient{width:170px;height:8px;border-radius:15px;background:linear-gradient(90deg,#ffd84d,#ffb336,#ff7b2c,#e53935)}.small-disclaimer{text-align:center;max-width:430px;margin:15px auto 4px;font-size:10px;color:#8295a5;line-height:1.5}.small-disclaimer strong{color:#a8bbba;font-weight:640}.muscle-list{display:flex;flex-direction:column;gap:16px}.muscle-bar-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;gap:15px}.muscle-bar-header strong{font-size:12px;font-weight:630;color:#e1e9e9}.muscle-bar-header span{font-size:12px;font-weight:750;color:var(--accent);font-variant-numeric:tabular-nums}.bar-track{height:7px;width:100%;border-radius:20px;background:#2a3b48;overflow:hidden}.bar-fill{height:100%;width:0;background:linear-gradient(90deg,#ffd84d,#e53935);border-radius:20px;transition:width .3s}.score-explainer{font-size:10.5px;color:#7c93a1;background:#1a2a35;border:1px solid #293c47;border-radius:9px;margin-top:21px;padding:10px 12px;line-height:1.5}.insights{display:flex;flex-direction:column;gap:11px}.insight-row{display:flex;gap:12px;padding:12px 13px;background:#192938;border:1px solid #293b49;border-radius:11px}.insight-ic{flex-shrink:0;background:#2a4036;color:var(--accent);height:28px;width:28px;display:grid;place-items:center;border-radius:9px;font-size:15px}.insight-row strong{display:block;font-size:12px;margin:1px 0 5px;color:#e3eded}.insight-row p{font-size:11px;margin:0;color:#92a5b3;line-height:1.55}.page-footer{display:flex;justify-content:space-between;gap:15px;color:#6f8290;font-size:10px;margin:27px 0 9px;line-height:1.5}.history-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:19px}.history-mini{background:#152331;border:1px solid var(--border);border-radius:14px;padding:22px 23px}.history-mini span{font-size:10px;letter-spacing:1px;color:#91a2ac;font-weight:800;display:block}.history-mini strong{display:block;font-size:27px;font-weight:790;margin-top:13px}.history-chart-panel{margin-bottom:19px}.history-chart{height:208px;display:flex;gap:15px;align-items:end;padding:20px 3px 0;border-bottom:1px solid #354756}.chart-column{height:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;min-width:0}.chart-label{color:#8196a5;font-size:10px;text-align:center;white-space:nowrap;margin-top:11px;margin-bottom:-28px}.chart-value{font-size:10px;color:#b4c5cb;font-weight:650;margin-bottom:8px;white-space:nowrap}.chart-bar{height:10px;background:linear-gradient(0deg,#527c56,#b9e878);width:min(65%,45px);min-height:4px;border-radius:6px 6px 0 0}.history-list{display:flex;flex-direction:column;gap:10px}.history-item{background:#192837;border:1px solid #2b3d4e;border-radius:13px;padding:15px 17px;display:flex;justify-content:space-between;gap:18px;align-items:center}.history-item-title{font-size:13px;font-weight:750;margin:0 0 6px}.history-item-meta{display:flex;gap:13px;flex-wrap:wrap;color:#95a9b6;font-size:11px;line-height:1.5}.history-item-actions{display:flex;gap:7px;flex-shrink:0}.small-btn{font-size:11px;color:#d1e2de;border:1px solid #3b5360;background:#203341;padding:9px 12px;border-radius:8px}.small-btn:hover{border-color:#719f80}.small-btn.danger{color:#ffa2a2;border-color:#5f3d48;background:#382b36}.small-btn.danger:hover{background:#56303a}.backups-panel{margin-top:19px}.backups-actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap}.backups-actions>span{font-size:11px;color:#8ca1ad;line-height:1.5}.import-label{cursor:pointer}.method-alert{border:1px solid #786342;background:linear-gradient(130deg,#302820,#292b2b);border-radius:15px;padding:20px 24px;margin-bottom:20px}.method-alert strong{font-size:14px;color:#ffcf83}.method-alert p{font-size:12px;line-height:1.75;color:#cabca9;margin:8px 0 0}.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:19px}.method-card{min-height:258px}.method-card h2{font-size:20px;margin:10px 0 16px}.method-card p{font-size:12px;line-height:1.8;color:#99adb7}.method-card p em{color:#b9c9b7;font-style:normal}.formula{padding:12px 13px;background:#1f3330;border:1px solid #345849;color:var(--accent);font-size:12px;line-height:1.7;font-weight:660;border-radius:10px;margin-bottom:15px;word-break:break-word}.formula sup{font-size:9px}.method-full,.references-panel{margin-top:19px}.requirement-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.requirement-grid>div{padding:17px;background:#1b2b37;border:1px solid #2b4049;border-radius:11px;display:grid;grid-template-columns:24px 1fr;gap:2px 7px}.requirement-grid strong{font-size:12px;align-self:center}.requirement-grid small{grid-column:2;color:#89a1ad;line-height:1.6}.req-ok{color:var(--accent);font-size:17px}.references-panel>p{font-size:12px;line-height:1.8;color:#9eafba}.ref-links{display:flex;gap:12px;flex-wrap:wrap}.ref-links a{font-size:11px;color:var(--accent);text-decoration:none;border:1px solid #3a5343;background:#243529;border-radius:9px;padding:9px 11px}.toast{position:fixed;right:24px;bottom:25px;background:#e2f8d0;color:#1d3325;padding:13px 19px;border-radius:12px;font-size:12px;font-weight:750;max-width:380px;box-shadow:0 12px 45px #0006;z-index:99;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}.toast.show{opacity:1;transform:translateY(0)}.toast.error{background:#ffd7d9;color:#5c2431}
+@media(max-width:1310px){.sidebar{width:216px;padding-left:12px;padding-right:12px}.main-area{margin-left:216px}.page-wrapper{padding:30px 27px}.topbar{padding:0 28px}.studio-grid{grid-template-columns:minmax(325px,.95fr) minmax(360px,1.05fr)}.panel{padding:20px}.metric-card{padding:18px 17px}.metric-line strong{font-size:29px}}
+@media(max-width:1120px){.studio-grid{grid-template-columns:minmax(0,1fr)}.left-column{display:grid;grid-template-columns:1fr 1fr;align-items:start}.queue-panel{grid-column:1 / -1}.metric-grid{gap:10px}.metric-card{min-height:131px}.right-column{display:grid;grid-template-columns:1fr 1fr;align-items:start}.visualization-panel{grid-row:span 2}.muscles-panel,.insight-panel{min-width:0}.metric-line strong{font-size:25px}.page-heading h1{font-size:32px}}
+@media(max-width:850px){.sidebar{transform:translateX(-110%);width:250px;box-shadow:20px 0 50px #0007;transition:transform .2s}.sidebar.open{transform:translateX(0)}.main-area{margin-left:0}.mobile-menu{display:block}.topbar{padding:0 23px}.page-wrapper{padding:28px 21px}.metric-grid{grid-template-columns:repeat(2,1fr)}.right-column{grid-template-columns:1fr 1fr}.page-heading{align-items:flex-start;flex-direction:column}.heading-actions{align-self:stretch}.heading-actions .btn{flex:1}.history-summary{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.page-wrapper{padding:24px 14px}.topbar{height:63px;padding:0 14px}.offline-badge{font-size:0;padding:10px}.offline-badge .green-pulse{font-size:0}.avatar{height:31px;width:31px}.breadcrumb{font-size:10px}.page-heading h1{font-size:31px}.page-heading p{font-size:12px}.heading-actions{flex-wrap:wrap}.metric-grid{gap:9px}.metric-card{min-height:121px;padding:17px 14px}.metric-top{font-size:9px}.metric-line{margin:16px 0 8px}.metric-line strong{font-size:27px}.metric-footer{font-size:10px}.left-column,.right-column{display:flex;flex-direction:column}.panel{padding:20px 16px;border-radius:14px;width:100%}.field-grid{gap:10px}.form-four{grid-template-columns:repeat(2,1fr)}.form-four .field>span{font-size:11px}.history-summary{grid-template-columns:1fr 1fr}.history-summary .history-mini:last-child{grid-column:1/-1}.method-grid{grid-template-columns:1fr}.requirement-grid{grid-template-columns:1fr 1fr}.history-item{align-items:flex-start;flex-direction:column}.page-footer{flex-direction:column}.body-svg{height:350px}.figure-container{width:min(48%,250px)}.heat-gradient{width:130px}.notice-strip{align-items:flex-start}.experimental-pill{font-size:8px}.viz-heading{gap:6px}.heading-glyph{font-size:20px}}
+@media(max-width:395px){.metric-line strong{font-size:24px}.metric-card{padding:14px 11px}.metric-footer{font-size:9px}.metric-top{letter-spacing:.5px}.form-four{gap:8px}.figure-label{font-size:9px}.body-svg{height:315px}.requirement-grid{grid-template-columns:1fr}.page-heading h1{font-size:27px}}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.sidebar,.topbar,.heading-actions,.notice-strip,.exercise-panel,.profile-panel,.queue-panel,.sidebar-bottom,.page-footer,.small-btn,.toast{display:none!important}.main-area{margin:0}.page-wrapper{padding:0;max-width:100%}.page-heading{margin-bottom:14px}.metric-grid{grid-template-columns:repeat(4,1fr)}.studio-grid{display:block}.right-column{display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel{break-inside:avoid;box-shadow:none}.visualization-panel{grid-row:span 2}.body-svg{height:310px}.metric-card{min-height:100px}}
+
+
+/* KasAtlas 4.2: Kas grubu denge analizi */
+.balance-heading{margin-bottom:15px}.balance-scope-field{margin-bottom:17px}
+.balance-scope-field select{max-width:100%;height:39px;background:#101e2a}
+.balance-summary{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px;padding:12px 14px;border:1px solid #354557;border-radius:11px;background:linear-gradient(120deg,#1d2d3a,#192732);font-size:11.5px;color:#c1d2d8;line-height:1.55}
+.balance-summary strong{color:#f1f6ef}.balance-summary small{color:#8fa4af;font-size:10.5px}
+.balance-list{display:flex;flex-direction:column;gap:11px}
+.balance-pair{background:#192837;border:1px solid #304354;border-radius:13px;padding:15px 14px;min-width:0}
+.balance-pair-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:13px}
+.balance-pair-head strong{color:#e5edf1;font-size:12px;line-height:1.45}
+.balance-status{color:#b8c8d0;border:1px solid #425568;border-radius:7px;background:#253646;font-size:10px;line-height:1.3;font-weight:720;padding:5px 7px;text-align:right;flex-shrink:0}
+.balance-status.near{color:#ccebbb;border-color:#476249;background:#233b31}
+.balance-status.one-sided{color:#ffcca7;border-color:#765447;background:#402e2a}
+.balance-status.no-data{color:#8da2ae;border-color:#394e5e;background:#1b2a38}
+.balance-axis{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:#c5d2d9;line-height:1.35}
+.balance-axis>span{max-width:50%}.balance-axis>span:last-child{text-align:right}
+.balance-axis strong{display:block;font-size:14px;color:#f3f5ef;font-weight:760;font-variant-numeric:tabular-nums;margin:4px 0}
+.balance-track{height:13px;width:100%;display:flex;overflow:hidden;border-radius:6px;background:#354555;margin:9px 0 7px;box-shadow:inset 0 1px 2px #0005}
+.balance-half-a{background:linear-gradient(90deg,#f6c85c,#ffc14d);transition:width .25s}
+.balance-half-b{background:linear-gradient(90deg,#ff8857,#f1574c);transition:width .25s}
+.balance-legend{display:flex;justify-content:space-between;gap:8px;color:#8fa8b4;font-size:10.5px}
+.balance-tip{margin:12px 0 0;color:#a6bac4;font-size:11px;line-height:1.55}
+.balance-disclaimer{font-size:10.5px;color:#8aa0ab;line-height:1.7;padding:12px 13px;background:#172633;border:1px solid #2b414e;border-radius:10px;margin:16px 0 0}
+.balance-disclaimer strong{color:#d2dfe2}
+@media(max-width:1120px){.balance-panel{min-width:0}}
+@media(max-width:620px){.balance-pair{padding:12px 11px}.balance-pair-head{gap:6px}.balance-pair-head strong{font-size:11.5px}.balance-status{font-size:9px}.balance-axis{font-size:10.5px}.balance-axis strong{font-size:13px}}
+@media print{.balance-panel{break-inside:avoid;page-break-inside:avoid}.balance-scope-field{display:none}.balance-pair{break-inside:avoid}.balance-disclaimer{font-size:9px}.balance-list{gap:7px}}
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Ana menü">
+      <div class="sidebar-brand">
+        <div class="brand-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 17h5l3-8 6 16 4-10h6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 5h24M4 27h24" stroke="currentColor" stroke-width="1" opacity=".16"/></svg></div>
+        <div class="brand-label">KAS<span>ATLAS</span><small>TRAINING INTELLIGENCE</small></div>
+      </div>
+      <div class="side-caption">ÇALIŞMA ALANI</div>
+      <nav class="sidebar-nav" aria-label="Sayfalar">
+        <button type="button" class="nav-link active" data-nav="studio"><span class="nav-ic">▦</span> Analiz Stüdyosu <span class="nav-arrow">›</span></button>
+        <button type="button" class="nav-link" data-nav="history"><span class="nav-ic">◷</span> Antrenman Geçmişi <span class="nav-arrow">›</span></button>
+        <button type="button" class="nav-link" data-nav="method"><span class="nav-ic">⌘</span> Model ve Yöntem <span class="nav-arrow">›</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><div class="privacy-mark">◈</div><strong>Verilerin senin kontrolünde.</strong><span>Bu uygulama çevrimdışı çalışır; veriler yalnızca tarayıcında saklanır.</span></div>
+        <div class="side-version"><span class="online-dot"></span> YEREL SİSTEM <span>v4.1</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="top-left"><button class="mobile-menu" id="menu-toggle" aria-label="Menüyü aç" type="button">☰</button><div class="breadcrumb">KASATLAS <span>/</span> <strong id="breadcrumb-current">Analiz Stüdyosu</strong></div></div>
+        <div class="top-right"><span class="offline-badge"><span class="green-pulse"></span> Çevrimdışı hazır</span><div class="avatar" aria-label="Kullanıcı">KA</div></div>
+      </header>
+
+      <div class="page-wrapper" id="view-studio">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dash"></span> AKILLI ANTRENMAN ANALİZİ</div><h1>Performansına <em>ışık tut.</em></h1><p>Egzersizlerini gir, antrenman yükünü hesapla ve hangi kas gruplarına ağırlık verdiğini gör.</p></div><div class="heading-actions"><button type="button" id="load-demo" class="btn btn-quiet">↺ Örnek Yükle</button><button type="button" id="print-report" class="btn btn-quiet">▤ PDF / Yazdır</button><button type="button" id="save-session" class="btn btn-primary"><span>▣</span> Antrenmanı Kaydet</button></div></div>
+        <div class="notice-strip" id="demo-notice"><div><span class="notice-icon">✦</span><strong>Örnek antrenman gösteriliyor.</strong> Kendi bilgilerini ve hareketlerini girerek analizi kişiselleştir.</div><button class="text-button" data-dismiss-demo type="button" aria-label="Uyarıyı kapat">✕</button></div>
+
+        <div class="metric-grid" aria-label="Antrenman özeti">
+          <article class="metric-card"><div class="metric-top"><span id="volume-label">TOPLAM HACİM</span><span class="metric-symbol">◈</span></div><div class="metric-line"><strong id="metric-volume">0</strong><span id="volume-unit">kg</span></div><div class="metric-footer" id="volume-footnote">Ağırlık × tekrar × set</div><div class="metric-glow green"></div></article>
+          <article class="metric-card"><div class="metric-top"><span>KALORİ TAHMİNİ</span><span class="metric-symbol amber">♨</span></div><div class="metric-line"><strong id="metric-kcal">0</strong><span>kcal</span></div><div class="metric-footer">MET temelli yaklaşık değer</div><div class="metric-glow orange"></div></article>
+          <article class="metric-card"><div class="metric-top"><span>SEANS SÜRESİ</span><span class="metric-symbol sky">◷</span></div><div class="metric-line"><strong id="metric-duration">0</strong><span>dk</span></div><div class="metric-footer">Çalışma + dinlenme + geçiş</div><div class="metric-glow blue"></div></article>
+          <article class="metric-card"><div class="metric-top"><span>YÜK İNDEKSİ</span><span class="metric-symbol violet">⌁</span></div><div class="metric-line"><strong id="metric-index">0</strong><span>/ 100</span></div><div class="metric-footer">Karşılaştırmalı model puanı</div><div class="metric-glow purple"></div></article>
+        </div>
+
+        <div class="studio-grid">
+          <div class="left-column">
+            <section class="panel profile-panel"><div class="panel-heading"><div><div class="section-index">01 / KİŞİSEL BİLGİLER</div><h2>Fiziksel profil</h2><p>Hesaplamaların için başlangıç değerleri.</p></div><span class="heading-glyph">◉</span></div>
+              <div class="field-grid"><label class="field"><span>Boy <small>cm</small></span><input id="profile-height" type="number" min="100" max="250" step="1" inputmode="numeric" value="175"></label><label class="field"><span>Kilo <small>kg</small></span><input id="profile-weight" type="number" min="25" max="300" step="0.1" inputmode="decimal" value="75"></label></div>
+              <label class="field full-field"><span>Vücut tipi <small>isteğe bağlı</small></span><select id="profile-body"><option>Belirtmek istemiyorum</option><option>Ektomorf</option><option>Mezomorf</option><option>Endomorf</option><option>Bilmiyorum</option></select></label>
+              <div class="field-footnote">ⓘ Vücut tipi kaydedilir; bilimsel güvenilirliği sınırlı olduğu için hesaplama katsayısı olarak kullanılmaz.</div>
+            </section>
+
+            <section class="panel exercise-panel"><div class="panel-heading"><div><div class="section-index">02 / VERİ GİRİŞİ</div><h2>Egzersiz ekle</h2><p>Set, tekrar veya tutuş süresi, ağırlık ve dinlenme bilgileri.</p></div><span class="heading-glyph">＋</span></div>
+              <form id="exercise-form" autocomplete="off">
+                <label class="field full-field"><span>Egzersiz seç <small>(88 hareket)</small></span><select id="new-exercise" required></select></label>
+                <div class="form-four"><label class="field"><span>Set</span><input id="new-sets" type="number" value="3" min="1" max="30" step="1" required></label><label class="field"><span id="reps-label">Tekrar</span><input id="new-reps" type="number" value="10" min="1" max="100" step="1" required></label><label class="field"><span id="weight-label">Ağırlık (kg)</span><input id="new-weight" type="number" value="40" min="0" max="500" step="0.5" required></label><label class="field"><span>Dinlenme (sn)</span><input id="new-rest" type="number" value="90" min="0" max="900" step="5" required></label></div>
+                <div class="form-helper" id="weight-hint">Ağırlık, kullanılan toplam dış yükü ifade eder.</div>
+                <button class="btn btn-add" type="submit"><span>＋</span> Listeye Egzersiz Ekle <span class="button-chevron">→</span></button>
+              </form>
+            </section>
+
+            <section class="panel queue-panel"><div class="panel-heading queue-heading"><div><div class="section-index">03 / ANTRENMAN PLANI</div><h2>Hareket listesi <span class="queue-count" id="row-count">0</span></h2><p>Hareket bilgilerini doğrudan düzenleyebilirsin.</p></div><button class="mini-button" type="button" id="clear-rows">Temizle</button></div>
+              <label class="field session-name-field"><span>Antrenman adı</span><input id="session-name" type="text" maxlength="72" placeholder="Örn. Pazartesi - Full Body" value="Full Body Antrenmanı"></label>
+              <div id="exercise-list" class="exercise-list" aria-live="polite"></div>
+              <div class="queue-summary"><span id="queue-summary">0 egzersiz / 0 set</span><button type="button" id="scroll-results" class="inline-action">Analizi incele <span>↗</span></button></div>
+            </section>
+          </div>
+
+          <div class="right-column" id="result-section">
+            <section class="panel visualization-panel"><div class="panel-heading viz-heading"><div><div class="section-index">04 / KAS GRUBU HARİTASI</div><h2>Kas aktivasyon tahmini</h2><p>15 kas grubunun antrenman yükü modeline göre göreli dağılımı.</p></div><span class="experimental-pill">MODEL TAHMİNİ</span></div>
+              <div class="body-illustrations">
+                <div class="figure-container"><div class="figure-label">ÖN GÖRÜNÜM</div><svg class="body-svg anatomy-v2" viewBox="0 0 280 510" role="img" aria-label="Ön vücut kas katılım haritası">
+<defs><linearGradient id="baseSilhouette" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#334355"/><stop offset="1" stop-color="#202a39"/></linearGradient></defs>
+<path class="body-base" d="M139 18 C125 18 118 27 117 42 L118 56 C118 71 127 84 140 85 C153 84 162 71 162 56 L163 42 C162 27 155 18 141 18Z"/>
+<g><path class="body-secondary" d="M117 43 Q111 48 116 61 L121 64 123 49Z"/></g>
+<g transform="translate(280 0) scale(-1 1)"><path class="body-secondary" d="M117 43 Q111 48 116 61 L121 64 123 49Z"/></g>
+<path class="face-detail" d="M121 36 Q126 30 140 30 Q154 30 159 36 M129 80 L129 88 L151 88 L151 80"/>
+<path class="body-base" d="M129 81 Q120 89 105 97 L91 103 Q75 112 76 133 L79 172 Q87 188 90 207 Q95 236 96 258 Q101 270 112 283 L168 283 Q179 270 184 258 Q185 238 190 208 Q194 185 201 172 L204 133 Q205 112 189 103 L175 97 Q160 89 151 81 Q145 90 140 90 Q135 90 129 81Z"/>
+<g><path class="body-base" d="M86 110 Q68 107 59 123 Q51 139 49 156 L47 181 Q52 196 48 210 L40 249 Q37 262 43 266 Q48 269 54 263 L68 234 Q75 219 78 200 L89 160Z"/></g>
+<g transform="translate(280 0) scale(-1 1)"><path class="body-base" d="M86 110 Q68 107 59 123 Q51 139 49 156 L47 181 Q52 196 48 210 L40 249 Q37 262 43 266 Q48 269 54 263 L68 234 Q75 219 78 200 L89 160Z"/></g>
+<g><path class="body-base" d="M102 264 Q95 276 93 293 L92 347 Q91 370 101 387 L96 427 L93 456 Q93 466 103 468 L121 468 Q123 456 125 438 L135 388 L139 339 L137 278Z"/></g>
+<g transform="translate(280 0) scale(-1 1)"><path class="body-base" d="M102 264 Q95 276 93 293 L92 347 Q91 370 101 387 L96 427 L93 456 Q93 466 103 468 L121 468 Q123 456 125 438 L135 388 L139 339 L137 278Z"/></g>
+<g><path class="body-secondary" d="M95 459 L122 459 L122 474 Q116 480 103 487 Q94 488 90 483 L91 472Z"/></g>
+<g transform="translate(280 0) scale(-1 1)"><path class="body-secondary" d="M95 459 L122 459 L122 474 Q116 480 103 487 Q94 488 90 483 L91 472Z"/></g>
+<g><path class="body-secondary" d="M42 260 Q38 271 37 279 L30 294 Q26 299 30 301 Q34 301 40 288 L37 305 Q37 310 42 308 L48 287 L44 308 Q45 313 50 310 L55 288 L54 303 Q57 307 60 303 L62 278 Q61 268 55 260Z"/></g>
+<g transform="translate(280 0) scale(-1 1)"><path class="body-secondary" d="M42 260 Q38 271 37 279 L30 294 Q26 299 30 301 Q34 301 40 288 L37 305 Q37 310 42 308 L48 287 L44 308 Q45 313 50 310 L55 288 L54 303 Q57 307 60 303 L62 278 Q61 268 55 260Z"/></g>
+<g><path class="bone-line" d="M39 276 L34 296 M44 279 L40 306 M50 280 L48 308 M55 279 L56 300"/></g>
+<g transform="translate(280 0) scale(-1 1)"><path class="bone-line" d="M39 276 L34 296 M44 279 L40 306 M50 280 L48 308 M55 279 L56 300"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="traps" d="M129 85 Q121 95 114 102 L133 111 L138 91Z"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="traps" d="M129 85 Q121 95 114 102 L133 111 L138 91Z"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="shoulders" d="M91 105 C76 105 64 114 58 127 Q54 137 53 149 Q56 157 70 163 C81 153 89 136 95 117 Q95 110 91 105Z"/>
+<path class="muscle-contour" d="M62 132 Q69 117 84 112"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="shoulders" d="M91 105 C76 105 64 114 58 127 Q54 137 53 149 Q56 157 70 163 C81 153 89 136 95 117 Q95 110 91 105Z"/>
+<path class="muscle-contour" d="M62 132 Q69 117 84 112"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="chest" d="M125 112 Q109 110 99 121 C91 133 92 145 97 152 C108 163 121 165 137 160 L138 123 C135 117 131 113 125 112Z"/>
+<path class="muscle-contour" d="M100 148 Q115 155 133 154"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="chest" d="M125 112 Q109 110 99 121 C91 133 92 145 97 152 C108 163 121 165 137 160 L138 123 C135 117 131 113 125 112Z"/>
+<path class="muscle-contour" d="M100 148 Q115 155 133 154"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="obliques" d="M102 162 Q109 162 114 168 L112 175 L103 172Z"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="obliques" d="M102 162 Q109 162 114 168 L112 175 L103 172Z"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="obliques" d="M99 175 Q106 177 111 183 L109 190 L99 185Z"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="obliques" d="M99 175 Q106 177 111 183 L109 190 L99 185Z"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="obliques" d="M98 189 Q104 193 110 198 L106 204 L97 198Z"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="obliques" d="M98 189 Q104 193 110 198 L106 204 L97 198Z"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="core" d="M114 162 Q122 164 135 165 L135 186 Q124 190 115 184Z"/>
+<path class="muscle-contour" d="M119 168 Q124 167 131 169"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="core" d="M114 162 Q122 164 135 165 L135 186 Q124 190 115 184Z"/>
+<path class="muscle-contour" d="M119 168 Q124 167 131 169"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="core" d="M114 190 Q125 192 135 190 L135 211 Q124 214 115 208Z"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="core" d="M114 190 Q125 192 135 190 L135 211 Q124 214 115 208Z"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="core" d="M115 215 Q125 217 135 215 L135 234 Q124 238 117 233Z"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="core" d="M115 215 Q125 217 135 215 L135 234 Q124 238 117 233Z"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="core" d="M119 240 L135 239 L135 264 Q124 268 120 261Z"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="core" d="M119 240 L135 239 L135 264 Q124 268 120 261Z"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="obliques" d="M99 204 Q106 208 111 217 L112 246 105 256 Q94 243 94 228Z"/>
+<path class="muscle-contour" d="M99 218 Q105 225 108 240"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="obliques" d="M99 204 Q106 208 111 217 L112 246 105 256 Q94 243 94 228Z"/>
+<path class="muscle-contour" d="M99 218 Q105 225 108 240"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="biceps" d="M56 154 C61 162 69 164 76 163 Q81 177 75 195 L64 209 Q54 210 51 198 L51 177Z"/>
+<path class="muscle-contour" d="M58 177 Q65 185 62 199"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="biceps" d="M56 154 C61 162 69 164 76 163 Q81 177 75 195 L64 209 Q54 210 51 198 L51 177Z"/>
+<path class="muscle-contour" d="M58 177 Q65 185 62 199"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="forearms" d="M50 205 Q60 212 70 208 C69 221 64 236 53 255 L44 253 Q42 244 47 227Z"/>
+<path class="muscle-contour" d="M56 213 Q56 233 48 248"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="forearms" d="M50 205 Q60 212 70 208 C69 221 64 236 53 255 L44 253 Q42 244 47 227Z"/>
+<path class="muscle-contour" d="M56 213 Q56 233 48 248"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="forearms" d="M71 211 Q71 229 60 249 L55 253 Q61 226 62 212Z"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="forearms" d="M71 211 Q71 229 60 249 L55 253 Q61 226 62 212Z"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="quads" d="M101 276 Q110 272 122 274 Q117 292 111 321 L105 371 Q97 369 96 351 L97 307Z"/>
+<path class="muscle-contour" d="M108 282 Q103 317 102 353"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="quads" d="M101 276 Q110 272 122 274 Q117 292 111 321 L105 371 Q97 369 96 351 L97 307Z"/>
+<path class="muscle-contour" d="M108 282 Q103 317 102 353"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="quads" d="M125 274 Q131 272 136 280 L134 319 Q128 351 121 375 L109 373 Q117 327 121 303Z"/>
+<path class="muscle-contour" d="M127 291 L117 356"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="quads" d="M125 274 Q131 272 136 280 L134 319 Q128 351 121 375 L109 373 Q117 327 121 303Z"/>
+<path class="muscle-contour" d="M127 291 L117 356"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="adductors" d="M133 282 Q138 306 135 334 L129 368 L122 372 L130 328Z"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="adductors" d="M133 282 Q138 306 135 334 L129 368 L122 372 L130 328Z"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="quads" d="M106 373 Q115 379 127 372 L123 383 Q115 388 105 382Z"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="quads" d="M106 373 Q115 379 127 372 L123 383 Q115 388 105 382Z"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="calves" d="M102 391 Q111 394 119 390 L116 426 Q113 443 106 453 L99 449 L98 432Z"/>
+<path class="muscle-contour" d="M110 399 Q108 422 103 445"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="calves" d="M102 391 Q111 394 119 390 L116 426 Q113 443 106 453 L99 449 L98 432Z"/>
+<path class="muscle-contour" d="M110 399 Q108 422 103 445"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="shins" d="M121 394 L124 391 Q126 408 120 438 L117 452 L112 451 L116 419Z"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="shins" d="M121 394 L124 391 Q126 408 120 438 L117 452 L112 451 L116 419Z"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="calves" d="M96 459 Q107 463 120 457 L117 466 L99 468Z"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="calves" d="M96 459 Q107 463 120 457 L117 466 L99 468Z"/></g>
+</svg></div>
+                <div class="figure-container"><div class="figure-label">ARKA GÖRÜNÜM</div><svg class="body-svg anatomy-v2" viewBox="0 0 280 510" role="img" aria-label="Arka vücut kas katılım haritası">
+<defs><linearGradient id="baseSilhouette" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#334355"/><stop offset="1" stop-color="#202a39"/></linearGradient></defs>
+<path class="body-base" d="M139 18 C125 18 118 27 117 42 L118 56 C118 71 127 84 140 85 C153 84 162 71 162 56 L163 42 C162 27 155 18 141 18Z"/>
+<g><path class="body-secondary" d="M117 43 Q111 48 116 61 L121 64 123 49Z"/></g>
+<g transform="translate(280 0) scale(-1 1)"><path class="body-secondary" d="M117 43 Q111 48 116 61 L121 64 123 49Z"/></g>
+<path class="face-detail" d="M121 36 Q126 30 140 30 Q154 30 159 36 M129 80 L129 88 L151 88 L151 80"/>
+<path class="body-base" d="M129 81 Q120 89 105 97 L91 103 Q75 112 76 133 L79 172 Q87 188 90 207 Q95 236 96 258 Q101 270 112 283 L168 283 Q179 270 184 258 Q185 238 190 208 Q194 185 201 172 L204 133 Q205 112 189 103 L175 97 Q160 89 151 81 Q145 90 140 90 Q135 90 129 81Z"/>
+<g><path class="body-base" d="M86 110 Q68 107 59 123 Q51 139 49 156 L47 181 Q52 196 48 210 L40 249 Q37 262 43 266 Q48 269 54 263 L68 234 Q75 219 78 200 L89 160Z"/></g>
+<g transform="translate(280 0) scale(-1 1)"><path class="body-base" d="M86 110 Q68 107 59 123 Q51 139 49 156 L47 181 Q52 196 48 210 L40 249 Q37 262 43 266 Q48 269 54 263 L68 234 Q75 219 78 200 L89 160Z"/></g>
+<g><path class="body-base" d="M102 264 Q95 276 93 293 L92 347 Q91 370 101 387 L96 427 L93 456 Q93 466 103 468 L121 468 Q123 456 125 438 L135 388 L139 339 L137 278Z"/></g>
+<g transform="translate(280 0) scale(-1 1)"><path class="body-base" d="M102 264 Q95 276 93 293 L92 347 Q91 370 101 387 L96 427 L93 456 Q93 466 103 468 L121 468 Q123 456 125 438 L135 388 L139 339 L137 278Z"/></g>
+<g><path class="body-secondary" d="M95 459 L122 459 L122 474 Q116 480 103 487 Q94 488 90 483 L91 472Z"/></g>
+<g transform="translate(280 0) scale(-1 1)"><path class="body-secondary" d="M95 459 L122 459 L122 474 Q116 480 103 487 Q94 488 90 483 L91 472Z"/></g>
+<g><path class="body-secondary" d="M42 260 Q38 271 37 279 L30 294 Q26 299 30 301 Q34 301 40 288 L37 305 Q37 310 42 308 L48 287 L44 308 Q45 313 50 310 L55 288 L54 303 Q57 307 60 303 L62 278 Q61 268 55 260Z"/></g>
+<g transform="translate(280 0) scale(-1 1)"><path class="body-secondary" d="M42 260 Q38 271 37 279 L30 294 Q26 299 30 301 Q34 301 40 288 L37 305 Q37 310 42 308 L48 287 L44 308 Q45 313 50 310 L55 288 L54 303 Q57 307 60 303 L62 278 Q61 268 55 260Z"/></g>
+<g><path class="bone-line" d="M39 276 L34 296 M44 279 L40 306 M50 280 L48 308 M55 279 L56 300"/></g>
+<g transform="translate(280 0) scale(-1 1)"><path class="bone-line" d="M39 276 L34 296 M44 279 L40 306 M50 280 L48 308 M55 279 L56 300"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="traps" d="M129 85 Q119 96 100 103 Q102 116 118 130 L138 135 L139 95Z"/>
+<path class="muscle-contour" d="M116 104 Q125 116 135 126"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="traps" d="M129 85 Q119 96 100 103 Q102 116 118 130 L138 135 L139 95Z"/>
+<path class="muscle-contour" d="M116 104 Q125 116 135 126"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="shoulders" d="M89 105 C74 105 62 114 57 128 Q54 138 53 149 Q58 157 70 164 C81 153 90 138 95 118 Q96 110 89 105Z"/>
+<path class="muscle-contour" d="M64 128 Q72 112 85 112"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="shoulders" d="M89 105 C74 105 62 114 57 128 Q54 138 53 149 Q58 157 70 164 C81 153 90 138 95 118 Q96 110 89 105Z"/>
+<path class="muscle-contour" d="M64 128 Q72 112 85 112"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="back" d="M108 124 Q124 123 137 140 L137 161 Q119 160 102 145Z"/>
+<path class="muscle-contour" d="M114 137 Q122 143 134 150"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="back" d="M108 124 Q124 123 137 140 L137 161 Q119 160 102 145Z"/>
+<path class="muscle-contour" d="M114 137 Q122 143 134 150"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="back" d="M99 149 Q117 162 137 164 L137 175 Q112 178 98 168Z"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="back" d="M99 149 Q117 162 137 164 L137 175 Q112 178 98 168Z"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="back" d="M99 172 Q116 181 136 181 L136 220 Q127 232 115 246 L106 229 94 194Z"/>
+<path class="muscle-contour" d="M104 185 Q117 197 133 200"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="back" d="M99 172 Q116 181 136 181 L136 220 Q127 232 115 246 L106 229 94 194Z"/>
+<path class="muscle-contour" d="M104 185 Q117 197 133 200"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="back" d="M119 249 Q131 233 136 224 L136 265 Q127 269 120 262Z"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="back" d="M119 249 Q131 233 136 224 L136 265 Q127 269 120 262Z"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="traps" d="M109 108 Q103 113 99 126 L95 141 Q99 150 105 154 L115 130Z"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="traps" d="M109 108 Q103 113 99 126 L95 141 Q99 150 105 154 L115 130Z"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="triceps" d="M55 155 Q65 162 77 162 Q80 177 74 199 L64 209 Q54 208 51 198 L51 177Z"/>
+<path class="muscle-contour" d="M60 171 Q68 182 63 200"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="triceps" d="M55 155 Q65 162 77 162 Q80 177 74 199 L64 209 Q54 208 51 198 L51 177Z"/>
+<path class="muscle-contour" d="M60 171 Q68 182 63 200"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="forearms" d="M50 205 Q59 211 70 209 Q69 225 56 253 L44 253 Q42 241 47 225Z"/>
+<path class="muscle-contour" d="M58 215 Q57 234 49 247"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="forearms" d="M50 205 Q59 211 70 209 Q69 225 56 253 L44 253 Q42 241 47 225Z"/>
+<path class="muscle-contour" d="M58 215 Q57 234 49 247"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="forearms" d="M71 215 Q70 230 59 250 L54 253 Q62 225 63 211Z"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="forearms" d="M71 215 Q70 230 59 250 L54 253 Q62 225 63 211Z"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="glutes" d="M103 266 C114 262 128 264 136 269 L137 287 Q129 302 113 304 Q102 301 97 290Z"/>
+<path class="muscle-contour" d="M104 278 Q119 283 132 277"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="glutes" d="M103 266 C114 262 128 264 136 269 L137 287 Q129 302 113 304 Q102 301 97 290Z"/>
+<path class="muscle-contour" d="M104 278 Q119 283 132 277"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="hamstrings" d="M100 306 Q112 301 121 307 Q116 331 111 364 L104 377 Q97 366 96 348Z"/>
+<path class="muscle-contour" d="M105 315 Q105 339 104 358"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="hamstrings" d="M100 306 Q112 301 121 307 Q116 331 111 364 L104 377 Q97 366 96 348Z"/>
+<path class="muscle-contour" d="M105 315 Q105 339 104 358"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="hamstrings" d="M125 306 L135 301 Q136 328 130 358 L121 375 L111 376 Q118 336 121 319Z"/>
+<path class="muscle-contour" d="M129 311 L119 361"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="hamstrings" d="M125 306 L135 301 Q136 328 130 358 L121 375 L111 376 Q118 336 121 319Z"/>
+<path class="muscle-contour" d="M129 311 L119 361"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="hamstrings" d="M104 380 Q115 383 125 379 L123 390 L105 390Z"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="hamstrings" d="M104 380 Q115 383 125 379 L123 390 L105 390Z"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="calves" d="M101 394 Q108 389 115 395 Q119 407 116 424 L109 441 L100 434 Q96 414 101 394Z"/>
+<path class="muscle-contour" d="M109 399 Q107 417 106 429"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="calves" d="M101 394 Q108 389 115 395 Q119 407 116 424 L109 441 L100 434 Q96 414 101 394Z"/>
+<path class="muscle-contour" d="M109 399 Q107 417 106 429"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="calves" d="M117 395 Q124 392 125 397 L125 420 Q121 440 116 449 L110 446 Q115 425 116 415Z"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="calves" d="M117 395 Q124 392 125 397 L125 420 Q121 440 116 449 L110 446 Q115 425 116 415Z"/></g>
+<g class="hemi"><path class="muscle-shape" data-muscle="calves" d="M99 438 Q106 447 116 447 L117 458 L103 463 Q98 455 99 438Z"/></g>
+<g transform="translate(280 0) scale(-1 1)" class="hemi"><path class="muscle-shape" data-muscle="calves" d="M99 438 Q106 447 116 447 L117 458 L103 463 Q98 455 99 438Z"/></g>
+</svg></div>
+              </div>
+              <div class="heat-legend"><span>DÜŞÜK</span><div class="heat-gradient"></div><span>YÜKSEK</span></div>
+              <p class="small-disclaimer">Renkler antrenmandaki en yüksek kas yüküne göre <strong>göreli yoğunluğu</strong> gösterir (sarı → kırmızı). Yüzdeler toplam hesaplanan yükün payıdır. EMG ölçümü değildir.</p>
+            </section>
+
+            <section class="panel muscles-panel"><div class="panel-heading"><div><div class="section-index">05 / DETAYLI SONUÇLAR</div><h2>Kas katılım dağılımı</h2><p>Toplam model yükünden alınan yüzde pay.</p></div><span class="heading-glyph">≋</span></div>
+              <div id="muscle-list" class="muscle-list"></div><div class="score-explainer">Not: %100'e toplamlanan katılım oranları, doğrudan kasılma düzeyi anlamına gelmez.</div>
+            </section>
+
+
+            <section class="panel balance-panel" id="balance-section" aria-labelledby="balance-title">
+              <div class="panel-heading balance-heading"><div><div class="section-index">06 / KAS GRUBU DENGE ANALİZİ</div><h2 id="balance-title">Kas yükü dengesi</h2><p>Seçili kas çifti içinde tahmini yükün nasıl dağıldığını karşılaştır.</p></div><span class="heading-glyph">⚖</span></div>
+              <label class="field balance-scope-field" for="balance-scope"><span>Karşılaştırma dönemi</span><select id="balance-scope" aria-label="Kas grubu denge analizi dönemi"><option value="current">Mevcut antrenman</option><option value="history">Son 7 kayıtlı antrenman</option></select></label>
+              <div id="balance-summary" class="balance-summary" aria-live="polite"></div>
+              <div id="balance-list" class="balance-list" aria-live="polite"></div>
+              <p class="balance-disclaimer"><strong>Yorumlama:</strong> Yüzdeler her kas çifti içinde toplamı 100 olan model yük paylarıdır; iki kasın eşit olması zorunlu veya ideal değildir. Tek seanslık farklılık, kas güçsüzlüğü, sakatlık ya da antrenman eksikliği teşhisi değildir. Statik tutuşların yükleri model eşdeğeridir.</p>
+            </section>
+            <section class="panel insight-panel"><div class="panel-heading"><div><div class="section-index">07 / YÜK VE STRES DEĞERLENDİRMESİ</div><h2>Antrenman içgörüleri</h2><p>Yük, dinlenme ve kas dağılımından türetilen bulgular.</p></div><span class="heading-glyph">✧</span></div><div id="insights" class="insights"></div></section>
+          </div>
+        </div>
+        <footer class="page-footer"><span>KasAtlas • Antrenman Yüküne Göre Kas Aktivasyonu Tahmin Sistemi</span><span>Enes Yılmaz & İshak Emir Örel · 2026</span></footer>
+      </div>
+
+      <div class="page-wrapper view-hidden" id="view-history">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dash"></span> KAYITLI ÇALIŞMALAR</div><h1>Her seans, <em>bir ilerleme.</em></h1><p>Kaydettiğin antrenmanları karşılaştır, geçmiş çalışmalarını aç ve veri setini dışa aktar.</p></div><div class="heading-actions"><button class="btn btn-quiet" id="export-csv" type="button">↓ CSV Aktar</button><button class="btn btn-primary" id="export-json" type="button">↓ JSON Yedek</button></div></div>
+        <div class="history-summary" id="history-stats"></div>
+        <div class="panel history-chart-panel"><div class="panel-heading"><div><div class="section-index">İLERLEME GÖRÜNÜMÜ</div><h2>Son seansların yük karşılaştırması</h2><p>Kaydedilmiş antrenmanların toplam hacmi (kg).</p></div></div><div id="history-chart" class="history-chart"></div></div>
+        <div class="panel history-list-panel"><div class="panel-heading"><div><div class="section-index">ARŞİV</div><h2>Antrenman kayıtları</h2></div><div class="heading-count" id="history-count">0 kayıt</div></div><div id="history-list" class="history-list"></div></div>
+        <section class="panel backups-panel"><div class="panel-heading"><div><div class="section-index">YEDEKLEME</div><h2>Verilerini taşı</h2><p>Başka bir tarayıcıya geçerken JSON yedeğini kullanabilirsin.</p></div></div><div class="backups-actions"><label for="import-json" class="btn btn-quiet import-label">↑ JSON Yedeği İçe Aktar</label><input type="file" id="import-json" accept=".json,application/json" hidden><span>İçe aktarma mevcut kayıtlarla birleştirir; aynı kimliğe sahip kayıtlar yinelenmez.</span></div></section>
+      </div>
+
+      <div class="page-wrapper view-hidden" id="view-method">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dash"></span> MODEL ŞEFFAFLIĞI</div><h1>Rakamların <em>arkasında ne var?</em></h1><p>Bu prototipin kullandığı hesaplamalar, varsayımlar ve sınırlar açık şekilde belgelenmiştir.</p></div><div class="heading-actions"><button type="button" class="btn btn-primary" data-nav="studio">↗ Analize Dön</button></div></div>
+        <div class="method-alert"><strong>Önemli bilimsel açıklama</strong><p>Bu uygulama TÜBİTAK proje önerisindeki hedefleri uygulayan <strong>kural tabanlı bir prototiptir</strong>. Biyosensör/EMG ölçümü yapmaz, klinik doğrulaması bulunmaz ve eğitilmiş bir yapay zekâ modeli içermez. Kas katılımı, stres skoru ve kalori rakamları yaklaşık model çıktılarıdır.</p></div>
+        <div class="method-grid">
+          <article class="panel method-card"><div class="section-index">FORMÜL / 01</div><h2>Antrenman hacmi</h2><div class="formula">Hacim = Set × Tekrar × Ağırlık</div><p>Word dosyasında tanımlanan temel yük hesabı doğrudan uygulanır. Çok hareketli antrenmanda egzersiz hacimleri toplanır.</p><p>Şınav, barfiks ve dips gibi vücut ağırlığı hareketlerinde, açıklanmış bir vücut ağırlığı oranı kullanılarak <em>tahmini etkili yük</em> hesaplanır. Dış yük ayrıca takip edilir. <em>Farmer’s Hold</em> için set başı saniye alınır; ayrı bir model eşdeğeri hesaplanır ve sonuç ekranında bu durum belirtilir.</p></article>
+          <article class="panel method-card"><div class="section-index">FORMÜL / 02</div><h2>Kas katılımı</h2><div class="formula">Kas yükü = Σ (Hareket yükü × Kas payı)</div><p>Her hareketin birincil ve ikincil kas grupları, açık kaynak kodda görülebilen ve toplamı 1 olan katsayılarla eşlenir. Her kasın yükü toplam yüke bölünerek % olarak sunulur.</p><p>Bu oranlar bireysel EMG aktivasyonu değil, <em>programın hangi kas gruplarını hedeflediğinin matematiksel temsilidir.</em></p></article>
+          <article class="panel method-card"><div class="section-index">FORMÜL / 03</div><h2>Kalori tahmini</h2><div class="formula">kcal = MET × 3.5 × kilo / 200 × süre(dk)</div><p>Aktif set, set arası dinlenme ve geçiş süreleri ayrı hesaplanır. Aktif süre tekrar bazlı hareketlerde her tekrar için 3 sn, Farmer’s Hold’da girilen gerçek tutuş süresi; geçiş her set için 21 sn varsayılır. Dinlenme 1.5 MET, geçiş 2 MET; hareketlerde yaklaşık 3.5–6.0 MET kullanılır.</p><p>Hareket hızı, teknik, yaş ve bireysel metabolizma farklı olduğundan sonuç gerçek enerji tüketimini doğrulamaz.</p></article>
+          <article class="panel method-card"><div class="section-index">FORMÜL / 04</div><h2>Model stres skoru</h2><div class="formula">Skor = 100 × (1 − e<sup>− düzeltilmiş yük / (22 × kilo)</sup>)</div><p>Kas başına yük, kısa dinlenme (120 sn altı) ve yüksek tekrar (12 üzeri) için basit katsayılarla düzeltilir. Skor 0–100 aralığına sınırlanır.</p><p>Bu skor yorgunluk teşhisi, sakatlanma olasılığı veya toparlanma önerisi değildir. Modelin göreli karşılaştırma göstergesidir.</p></article>
+        </div>
+        <section class="panel method-full"><div class="panel-heading"><div><div class="section-index">HESAPLAMA / KAS HARİTASI</div><h2>15 ayrı kas grubu nasıl renklendiriliyor?</h2></div></div><p style="font-size:12px;color:#a2b5bc;line-height:1.8">Her hareketin varsayımsal kas payları toplamı %100'dür. Set × tekrar × etkili ağırlık yükü bu paylarla 15 bölgeye dağıtılır. Farmer’s Hold gibi süreli statik harekette anatomik dağılımı karşılaştırmak için süre (sn) / 3, yalnızca <em>model tekrar eşdeğeri</em> olarak kullanılır. Statik hareketin yükü fiziksel kaldırılan hacim değildir. Eski hareketlerde yeni bölgelere (trapez, ön kol, oblik, iç bacak) ayrılan pay önceki ana grupların içinden aktarılır; toplam yük korunur. Harita sarıdan kırmızıya <strong>seansın en yüksek grup yüküne göre</strong> renklendirilir. Antrenmanda yükü olmayan gruplar gri görünür. Bunlar EMG ile doğrulanmış kas aktivasyonu yüzdeleri değil, karşılaştırmalı model çıktılarıdır.</p></section>
+        <section class="panel method-full"><div class="panel-heading"><div><div class="section-index">YÖNTEM / KAS GRUBU DENGESİ</div><h2>Karşılaştırmalar nasıl hesaplanıyor?</h2></div></div><p style="font-size:12px;color:#a2b5bc;line-height:1.8">Kas çifti içindeki her grup için model yükü ayrı alınır. <strong>Grup payı (%) = Grup model yükü / (İki grubun model yükü toplamı) × 100</strong>. Her iki grup için pozitif yük varsa %40–%60 aralığı sadece <em>“yükler yakın”</em> diye etiketlenir; bu eşik bilimsel ideal ya da hedef değildir. İki gruba da yük düşmüyorsa <em>“veri yok”</em>, yalnızca bir grupta yük varsa <em>“tek tarafa odaklı”</em> gösterilir. Son 7 kayıt seçeneği, kayıtlı seanslarda bu kas yüklerini toplayarak aynı hesabı uygular; açık antrenman taslağı eklenmez. Amaç göğüs–sırt, ön bacak–arka bacak, biseps–triseps, karın–yan karın ve baldır–ön baldır için <strong>programın göreli odağını</strong> göstermektir. Bu ölçüm biyolojik kas dengesini, güç oranını veya sakatlık riskini belirlemez.</p></section>
+        <section class="panel method-full"><div class="panel-heading"><div><div class="section-index">PROJE KAPSAMI</div><h2>Word belgesi ile eşleştirme</h2></div></div><div class="requirement-grid"><div><span class="req-ok">✓</span><strong>Fiziksel veri girişi</strong><small>Boy, kilo, vücut tipi</small></div><div><span class="req-ok">✓</span><strong>Antrenman parametreleri</strong><small>Set, tekrar, ağırlık, dinlenme</small></div><div><span class="req-ok">✓</span><strong>Matematiksel yük hesabı</strong><small>Hacim hesaplama</small></div><div><span class="req-ok">✓</span><strong>Kas dağılımı tahmini</strong><small>15 model kas grubu, bağlantılı anatomik harita</small></div><div><span class="req-ok">✓</span><strong>Kalori ve stres tahmini</strong><small>Varsayımları gösterilen puanlar</small></div><div><span class="req-ok">✓</span><strong>Sonuç görselleştirme</strong><small>Analiz paneli ve yerel geçmiş</small></div></div></section>
+        <section class="panel references-panel"><div class="panel-heading"><div><div class="section-index">KAYNAK NOTLARI</div><h2>Proje önerisinde geçen literatür</h2></div></div><p>Temel proje belgesinde Schoenfeld (2010), Kraemer & Ratamess (2004), ACSM (2009), Foster ve diğerleri ve Borg (1998) gibi kaynaklar listelenir. Bu kaynakların varlığı tek başına burada seçilen kas paylarını, MET değerlerini veya stres eşiklerini doğrulamaz. Öğretim üyesiyle yapılacak veri toplama/EMG karşılaştırması bilimsel doğrulama için ayrı bir araştırma aşamasıdır.</p><div class="ref-links"><a href="https://doi.org/10.1519/JSC.0b013e3181e840f3" target="_blank" rel="noreferrer">Schoenfeld (2010) ↗</a><a href="https://doi.org/10.1249/01.MSS.0000121945.36635.61" target="_blank" rel="noreferrer">Kraemer & Ratamess (2004) ↗</a><a href="https://doi.org/10.1249/MSS.0b013e3181915670" target="_blank" rel="noreferrer">ACSM (2009) ↗</a></div></section>
+        <footer class="page-footer"><span>KasAtlas V4.2 · Açıklanabilir araştırma prototipi</span><span>Enes Yılmaz & İshak Emir Örel · 2026</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+/* KasAtlas v4.2 - Şeffaf, kural tabanlı antrenman analiz motoru.
+   Gerçek EMG ölçümü veya eğitilmiş makine öğrenmesi modeli değildir. */
+(function (root, factory) {
+  const engine = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = engine;
+  if (root) root.KasAtlasEngine = engine;
+})(typeof window !== 'undefined' ? window : null, function () {
+  'use strict';
+  const MUSCLES = [
+    { id: 'chest', name: 'Göğüs', location: 'Ön gövde' },
+    { id: 'shoulders', name: 'Omuz', location: 'Üst gövde' },
+    { id: 'traps', name: 'Trapez', location: 'Boyun / üst sırt' },
+    { id: 'back', name: 'Sırt / Kanat', location: 'Arka gövde' },
+    { id: 'biceps', name: 'Biseps', location: 'Üst kol önü' },
+    { id: 'triceps', name: 'Triseps', location: 'Üst kol arkası' },
+    { id: 'forearms', name: 'Ön kol', location: 'Alt kol' },
+    { id: 'core', name: 'Karın', location: 'Gövde önü' },
+    { id: 'obliques', name: 'Yan karın (oblik)', location: 'Gövde yanları' },
+    { id: 'quads', name: 'Ön bacak', location: 'Uyluk önü' },
+    { id: 'adductors', name: 'İç bacak', location: 'Uyluk içi' },
+    { id: 'hamstrings', name: 'Arka bacak', location: 'Uyluk arkası' },
+    { id: 'glutes', name: 'Kalça', location: 'Alt gövde' },
+    { id: 'calves', name: 'Baldır', location: 'Alt bacak arkası' },
+    { id: 'shins', name: 'Ön baldır', location: 'Alt bacak önü' },
+  ];
+  // Ağırlıklar bir egzersizde çalışması beklenen kaslara yönelik MODEL varsayımlarıdır;
+  // yüzdelik EMG ya da doğrudan fizyolojik aktivasyon değerleri değildir.
+  const LEGACY_EXERCISES = [
+    { id: 'bench', name: 'Bench Press', category: 'Göğüs', met: 6.0, muscles: { chest: .62, triceps: .23, shoulders: .15 } },
+    { id: 'incline', name: 'Incline Dumbbell Press', category: 'Göğüs', met: 5.5, muscles: { chest: .53, shoulders: .27, triceps: .20 } },
+    { id: 'decline', name: 'Decline Bench Press', category: 'Göğüs', met: 5.8, muscles: { chest: .65, triceps: .23, shoulders: .12 } },
+    { id: 'fly', name: 'Cable / Dumbbell Fly', category: 'Göğüs', met: 4.5, muscles: { chest: .82, shoulders: .18 } },
+    { id: 'pecdeck', name: 'Pec Deck Fly', category: 'Göğüs', met: 4.2, muscles: { chest: .86, shoulders: .14 } },
+    { id: 'crossover', name: 'Cable Crossover', category: 'Göğüs', met: 4.3, muscles: { chest: .84, shoulders: .16 } },
+    { id: 'pushup', name: 'Şınav', category: 'Göğüs', met: 5.0, bwFactor: .64, muscles: { chest: .57, triceps: .27, shoulders: .16 } },
+    { id: 'squat', name: 'Barbell Squat', category: 'Bacak', met: 6.0, muscles: { quads: .46, glutes: .31, hamstrings: .13, core: .10 } },
+    { id: 'frontsquat', name: 'Front Squat', category: 'Bacak', met: 6.0, muscles: { quads: .52, glutes: .20, core: .18, hamstrings: .10 } },
+    { id: 'hacksquat', name: 'Hack Squat', category: 'Bacak', met: 5.5, muscles: { quads: .61, glutes: .24, hamstrings: .15 } },
+    { id: 'legpress', name: 'Leg Press', category: 'Bacak', met: 5.0, muscles: { quads: .56, glutes: .28, hamstrings: .16 } },
+    { id: 'lunge', name: 'Dumbbell Lunge', category: 'Bacak', met: 5.5, muscles: { quads: .45, glutes: .39, hamstrings: .16 } },
+    { id: 'bulgarian', name: 'Bulgarian Split Squat', category: 'Bacak', met: 5.7, muscles: { quads: .43, glutes: .37, hamstrings: .12, core: .08 } },
+    { id: 'stepup', name: 'Step Up', category: 'Bacak', met: 5.0, muscles: { quads: .39, glutes: .39, hamstrings: .14, calves: .08 } },
+    { id: 'extension', name: 'Leg Extension', category: 'Bacak', met: 4.0, muscles: { quads: 1.0 } },
+    { id: 'curlleg', name: 'Leg Curl', category: 'Bacak', met: 4.0, muscles: { hamstrings: 1.0 } },
+    { id: 'rdl', name: 'Romanian Deadlift', category: 'Bacak', met: 5.7, muscles: { hamstrings: .42, glutes: .34, back: .16, core: .08 } },
+    { id: 'calf', name: 'Calf Raise', category: 'Bacak', met: 3.5, muscles: { calves: 1.0 } },
+    { id: 'hipthrust', name: 'Hip Thrust', category: 'Bacak', met: 5.0, muscles: { glutes: .70, hamstrings: .22, core: .08 } },
+    { id: 'deadlift', name: 'Deadlift', category: 'Sırt', met: 6.0, muscles: { back: .35, glutes: .27, hamstrings: .28, core: .10 } },
+    { id: 'row', name: 'Barbell Row', category: 'Sırt', met: 5.5, muscles: { back: .68, biceps: .22, core: .10 } },
+    { id: 'dbrow', name: 'One Arm Dumbbell Row', category: 'Sırt', met: 5.2, muscles: { back: .69, biceps: .21, core: .10 } },
+    { id: 'tbar', name: 'T-Bar Row', category: 'Sırt', met: 5.5, muscles: { back: .72, biceps: .20, core: .08 } },
+    { id: 'cable', name: 'Seated Cable Row', category: 'Sırt', met: 5.0, muscles: { back: .73, biceps: .27 } },
+    { id: 'pulldown', name: 'Lat Pulldown', category: 'Sırt', met: 5.0, muscles: { back: .72, biceps: .28 } },
+    { id: 'pullup', name: 'Barfiks', category: 'Sırt', met: 6.0, bwFactor: 1.0, muscles: { back: .67, biceps: .28, core: .05 } },
+    { id: 'machinepull', name: 'Machine High Row', category: 'Sırt', met: 5.0, muscles: { back: .74, biceps: .20, shoulders: .06 } },
+    { id: 'pullover', name: 'Cable Pullover', category: 'Sırt', met: 4.5, muscles: { back: .82, shoulders: .10, core: .08 } },
+    { id: 'ohp', name: 'Overhead Press', category: 'Omuz', met: 5.5, muscles: { shoulders: .69, triceps: .24, core: .07 } },
+    { id: 'arnold', name: 'Arnold Press', category: 'Omuz', met: 5.2, muscles: { shoulders: .66, triceps: .22, core: .12 } },
+    { id: 'lateral', name: 'Lateral Raise', category: 'Omuz', met: 4.0, muscles: { shoulders: 1.0 } },
+    { id: 'frontraise', name: 'Front Raise', category: 'Omuz', met: 3.8, muscles: { shoulders: .88, chest: .12 } },
+    { id: 'reardelt', name: 'Rear Delt Fly', category: 'Omuz', met: 4.0, muscles: { shoulders: .62, back: .38 } },
+    { id: 'upright', name: 'Upright Row', category: 'Omuz', met: 4.8, muscles: { shoulders: .62, back: .18, biceps: .20 } },
+    { id: 'facepull', name: 'Face Pull', category: 'Omuz', met: 4.0, muscles: { shoulders: .59, back: .41 } },
+    { id: 'bicep', name: 'Biceps Curl', category: 'Kol', met: 3.5, muscles: { biceps: 1.0 } },
+    { id: 'hammer', name: 'Hammer Curl', category: 'Kol', met: 3.5, muscles: { biceps: 1.0 } },
+    { id: 'preacher', name: 'Preacher Curl', category: 'Kol', met: 3.5, muscles: { biceps: 1.0 } },
+    { id: 'concentration', name: 'Concentration Curl', category: 'Kol', met: 3.2, muscles: { biceps: 1.0 } },
+    { id: 'tricep', name: 'Triceps Pushdown', category: 'Kol', met: 3.5, muscles: { triceps: 1.0 } },
+    { id: 'skull', name: 'Skull Crusher', category: 'Kol', met: 4.0, muscles: { triceps: .88, shoulders: .12 } },
+    { id: 'closegrip', name: 'Close Grip Bench Press', category: 'Kol', met: 5.2, muscles: { triceps: .50, chest: .30, shoulders: .20 } },
+    { id: 'dip', name: 'Dips', category: 'Kol', met: 5.0, bwFactor: .90, muscles: { triceps: .55, chest: .32, shoulders: .13 } },
+    { id: 'crunch', name: 'Cable Crunch', category: 'Karın', met: 3.5, muscles: { core: 1.0 } },
+    { id: 'situp', name: 'Sit Up', category: 'Karın', met: 3.8, bwFactor: .30, muscles: { core: 1.0 } },
+    { id: 'legraise', name: 'Hanging Leg Raise', category: 'Karın', met: 4.3, bwFactor: .35, muscles: { core: .82, shoulders: .08, back: .10 } },
+    { id: 'russiantwist', name: 'Russian Twist', category: 'Karın', met: 3.7, muscles: { core: .88, shoulders: .12 } }
+  ];
+  // Eski 47 hareketin kayıt kimlikleri değişmez. Alt kas grupları önceki ana kas
+  // katsayılarının İÇİNDEN pay alır: bir hareketin toplam katsayısı yine 1'dir.
+  // Bu paylar öğretim amaçlı, doğrulanmamış kural tabanlı model varsayımlarıdır.
+  function expandLegacy(e) {
+    const coef = {};
+    const add = (id, v) => { coef[id] = (coef[id] || 0) + v; };
+    for (const [muscle, share] of Object.entries(e.muscles)) {
+      if (muscle === 'back') {
+        const trapFraction = ['facepull','upright','reardelt','row','tbar'].includes(e.id) ? 0.28
+          : ['pulldown','pullover','pullup'].includes(e.id) ? 0.08 : 0.18;
+        add('back', share * (1 - trapFraction)); add('traps', share * trapFraction);
+      } else if (muscle === 'biceps') {
+        const forearmFraction = e.id === 'hammer' ? 0.40 : 0.18;
+        add('biceps', share * (1 - forearmFraction)); add('forearms', share * forearmFraction);
+      } else if (muscle === 'triceps') {
+        add('triceps', share * 0.96); add('forearms', share * 0.04);
+      } else if (muscle === 'core') {
+        const obliqueFraction = e.id === 'russiantwist' ? 0.60 : 0.18;
+        add('core', share * (1 - obliqueFraction)); add('obliques', share * obliqueFraction);
+      } else if (muscle === 'quads' && e.id !== 'extension') {
+        const adductorFraction = ['squat','frontsquat','bulgarian','lunge'].includes(e.id) ? 0.14 : 0.08;
+        add('quads', share * (1 - adductorFraction)); add('adductors', share * adductorFraction);
+      } else {
+        add(muscle, share);
+      }
+    }
+    return { ...e, muscles: coef };
+  }
+  const ADDED_EXERCISES = [
+    { id:'dbbench', name:'Dumbbell Bench Press', category:'Göğüs', met:5.5, muscles:{chest:.61,triceps:.22,shoulders:.14,forearms:.03} },
+    { id:'inclinebar', name:'Incline Barbell Press', category:'Göğüs', met:5.7, muscles:{chest:.54,shoulders:.25,triceps:.18,forearms:.03} },
+    { id:'machinechest', name:'Machine Chest Press', category:'Göğüs', met:4.8, muscles:{chest:.66,triceps:.22,shoulders:.12} },
+    { id:'lowcablefly', name:'Low to High Cable Fly', category:'Göğüs', met:4.3, muscles:{chest:.82,shoulders:.16,forearms:.02} },
+    { id:'chestsupported', name:'Chest Supported Row', category:'Sırt', met:5.0, muscles:{back:.62,traps:.15,biceps:.18,forearms:.05} },
+    { id:'chinup', name:'Chin Up (Ters Tutuş Barfiks)', category:'Sırt', met:6.0, bwFactor:1.0, muscles:{back:.49,biceps:.32,forearms:.12,core:.07} },
+    { id:'neutralpull', name:'Neutral Grip Lat Pulldown', category:'Sırt', met:5.0, muscles:{back:.62,biceps:.25,forearms:.09,traps:.04} },
+    { id:'invertedrow', name:'Inverted Row', category:'Sırt', met:5.0, bwFactor:.65, muscles:{back:.60,biceps:.23,forearms:.09,core:.08} },
+    { id:'rackpull', name:'Rack Pull', category:'Sırt', met:6.0, muscles:{back:.35,traps:.22,glutes:.18,hamstrings:.16,forearms:.09} },
+    { id:'shrug', name:'Dumbbell Shrug', category:'Sırt', met:4.2, muscles:{traps:.82,forearms:.15,shoulders:.03} },
+    { id:'machinepress', name:'Machine Shoulder Press', category:'Omuz', met:4.8, muscles:{shoulders:.74,triceps:.23,traps:.03} },
+    { id:'cablelateral', name:'Cable Lateral Raise', category:'Omuz', met:4.0, muscles:{shoulders:.90,traps:.07,forearms:.03} },
+    { id:'reversepec', name:'Reverse Pec Deck', category:'Omuz', met:4.1, muscles:{shoulders:.53,traps:.28,back:.19} },
+    { id:'dbfront', name:'Dumbbell Front Raise', category:'Omuz', met:3.8, muscles:{shoulders:.87,chest:.10,forearms:.03} },
+    { id:'inclinecurl', name:'Incline Dumbbell Curl', category:'Kol', met:3.7, muscles:{biceps:.86,forearms:.14} },
+    { id:'ezcurl', name:'EZ Bar Curl', category:'Kol', met:3.7, muscles:{biceps:.82,forearms:.18} },
+    { id:'reversecurl', name:'Reverse Curl', category:'Bilek / Ön Kol', met:3.6, muscles:{forearms:.62,biceps:.38} },
+    { id:'wristcurl', name:'Wrist Curl', category:'Bilek / Ön Kol', met:3.3, muscles:{forearms:1.0} },
+    { id:'reversewrist', name:'Reverse Wrist Curl', category:'Bilek / Ön Kol', met:3.3, muscles:{forearms:1.0} },
+    { id:'behindwrist', name:'Behind-the-Back Wrist Curl', category:'Bilek / Ön Kol', met:3.3, muscles:{forearms:.98,traps:.02} },
+    { id:'wristroller', name:'Wrist Roller (Sarma / Açma)', category:'Bilek / Ön Kol', met:3.8, muscles:{forearms:.93,shoulders:.07} },
+    { id:'farmerhold', name:'Farmer’s Hold (Statik Tutuş)', category:'Bilek / Ön Kol', met:3.6, durationBased:true, muscles:{forearms:.65,traps:.22,core:.08,shoulders:.05} },
+    { id:'dbwristcurl', name:'Dumbbell Wrist Curl', category:'Bilek / Ön Kol', met:3.3, muscles:{forearms:1.0} },
+    { id:'dbreversewrist', name:'Dumbbell Reverse Wrist Curl', category:'Bilek / Ön Kol', met:3.3, muscles:{forearms:1.0} },
+    { id:'pronation', name:'Dumbbell Pronation / Supination', category:'Bilek / Ön Kol', met:3.3, muscles:{forearms:1.0} },
+    { id:'overheadtri', name:'Overhead Triceps Extension', category:'Kol', met:3.8, muscles:{triceps:.91,forearms:.09} },
+    { id:'ropepush', name:'Rope Triceps Pushdown', category:'Kol', met:3.6, muscles:{triceps:.90,forearms:.10} },
+    { id:'goblet', name:'Goblet Squat', category:'Bacak', met:5.5, muscles:{quads:.43,glutes:.25,adductors:.16,core:.10,forearms:.06} },
+    { id:'sumodead', name:'Sumo Deadlift', category:'Bacak', met:6.0, muscles:{glutes:.29,hamstrings:.21,adductors:.24,back:.12,traps:.07,forearms:.07} },
+    { id:'seatedcalf', name:'Seated Calf Raise', category:'Bacak', met:3.5, muscles:{calves:1.0} },
+    { id:'adduction', name:'Hip Adduction Machine', category:'Bacak', met:3.8, muscles:{adductors:.93,glutes:.07} },
+    { id:'abduction', name:'Hip Abduction Machine', category:'Bacak', met:3.8, muscles:{glutes:.91,core:.09} },
+    { id:'tibraise', name:'Tibialis Raise', category:'Bacak', met:3.2, muscles:{shins:1.0} },
+    { id:'glutekick', name:'Cable Glute Kickback', category:'Bacak', met:4.3, muscles:{glutes:.81,hamstrings:.14,core:.05} },
+    { id:'seatedlegcurl', name:'Seated Leg Curl', category:'Bacak', met:4.0, muscles:{hamstrings:1.0} },
+    { id:'goodmorning', name:'Good Morning', category:'Bacak', met:5.2, muscles:{hamstrings:.35,glutes:.26,back:.20,core:.12,traps:.07} },
+    { id:'reversecrunch', name:'Reverse Crunch', category:'Karın', met:3.5, bwFactor:.28, muscles:{core:.86,obliques:.14} },
+    { id:'bicycle', name:'Bicycle Crunch', category:'Karın', met:3.8, bwFactor:.28, muscles:{core:.56,obliques:.44} },
+    { id:'abwheel', name:'Ab Wheel Rollout', category:'Karın', met:4.5, bwFactor:.48, muscles:{core:.67,obliques:.16,shoulders:.10,back:.07} },
+    { id:'woodchop', name:'Cable Woodchopper', category:'Karın', met:4.1, muscles:{obliques:.70,core:.20,shoulders:.10} },
+    { id:'sidebend', name:'Dumbbell Side Bend', category:'Karın', met:3.5, muscles:{obliques:.82,core:.14,forearms:.04} },
+  ];
+  const EXERCISES = [...LEGACY_EXERCISES.map(expandLegacy), ...ADDED_EXERCISES];
+  const EXERCISE_BY_ID = Object.fromEntries(EXERCISES.map(e => [e.id, e]));
+  const BODY_TYPES = ['Belirtmek istemiyorum', 'Ektomorf', 'Mezomorf', 'Endomorf', 'Bilmiyorum'];
+  const DEFAULT_PROFILE = { name: '', height: 175, weight: 75, bodyType: 'Belirtmek istemiyorum' };
+  const DEFAULT_ROWS = [
+    { id: 'demo1', exerciseId: 'bench', sets: 4, reps: 10, weight: 60, rest: 90 },
+    { id: 'demo2', exerciseId: 'row', sets: 3, reps: 12, weight: 50, rest: 90 },
+    { id: 'demo3', exerciseId: 'squat', sets: 4, reps: 8, weight: 70, rest: 120 },
+  ];
+  function isNumber(x) { return typeof x === 'number' && Number.isFinite(x); }
+  function clamp(value, lo, hi) { return Math.max(lo, Math.min(hi, value)); }
+  function validateProfile(p) {
+    if (!p || !isNumber(Number(p.weight)) || +p.weight < 25 || +p.weight > 300) return 'Vücut ağırlığı 25–300 kg arasında olmalı.';
+    if (!isNumber(Number(p.height)) || +p.height < 100 || +p.height > 250) return 'Boy 100–250 cm arasında olmalı.';
+    return null;
+  }
+  function validateRow(r) {
+    const ex = EXERCISE_BY_ID[r && r.exerciseId];
+    if (!ex) return 'Listeden geçerli bir egzersiz seç.';
+    if (!Number.isInteger(+r.sets) || +r.sets < 1 || +r.sets > 30) return 'Set sayısı 1–30 arasında tam sayı olmalı.';
+    if (ex.durationBased) {
+      if (!Number.isInteger(+r.reps) || +r.reps < 5 || +r.reps > 600) return 'Statik tutuş süresi set başına 5–600 saniye arasında tam sayı olmalı.';
+    } else if (!Number.isInteger(+r.reps) || +r.reps < 1 || +r.reps > 100) return 'Tekrar sayısı 1–100 arasında tam sayı olmalı.';
+    if (!isNumber(+r.weight) || +r.weight < 0 || +r.weight > 500) return 'Ağırlık 0–500 kg aralığında olmalı.';
+    if (!ex.bwFactor && +r.weight <= 0) return 'Bu egzersizde ağırlık 0 kg’dan büyük olmalı.';
+    if (!isNumber(+r.rest) || +r.rest < 0 || +r.rest > 900) return 'Dinlenme süresi 0–900 saniye arasında olmalı.';
+    return null;
+  }
+  function calculate(profile, rows) {
+    const err = validateProfile(profile);
+    if (err) throw new Error(err);
+    if (!Array.isArray(rows)) throw new Error('Antrenman listesi geçersiz.');
+    const pWeight = +profile.weight;
+    const muscles = Object.fromEntries(MUSCLES.map(m => [m.id, { ...m, load: 0, stressLoad: 0, percent: 0, stress: 0 }]));
+    const details = [];
+    let totalLoad = 0, measuredLoad = 0, totalKcal = 0, activeMinutes = 0, restMinutes = 0, otherMinutes = 0;
+    let sets = 0, reps = 0, holdSeconds = 0;
+    for (const row of rows) {
+      const problem = validateRow(row);
+      if (problem) throw new Error(`${EXERCISE_BY_ID[row && row.exerciseId]?.name || 'Egzersiz'}: ${problem}`);
+      const e = EXERCISE_BY_ID[row.exerciseId];
+      const setCount = +row.sets, repCount = +row.reps, restSecs = +row.rest, inputWeight = +row.weight;
+      const effectiveWeight = e.bwFactor ? (inputWeight + pWeight * e.bwFactor) : inputWeight;
+      // Statik tutuşta tek bir tekrar yoktur: dakika hesabı gerçek saniyeyle yapılır.
+      // Diğer hareketlerle karşılaştırılabilir model yükü için 3 sn = 1 eşdeğer tekrar kabul edilir.
+      // Bu statik yük kesinlikle fiziksel kaldırılan hacim veya EMG değeri değildir.
+      const equivalentReps = e.durationBased ? repCount / 3 : repCount;
+      const load = effectiveWeight * equivalentReps * setCount;
+      const externalLoad = inputWeight * equivalentReps * setCount;
+      const active = e.durationBased ? (setCount * repCount / 60) : (setCount * repCount * 3 / 60);
+      const rest = Math.max(0, setCount - 1) * restSecs / 60;
+      const other = setCount * .35; // set hazırlığı/geçiş: varsayılan 21 saniye / set
+      // MET kcal/min formülü: MET × 3.5 × vücut ağırlığı / 200.
+      // Egzersiz/ara dinlenme/geçiş için varsayımsal MET değerleri kullanılır.
+      const kcal = (e.met * active + 1.5 * rest + 2 * other) * 3.5 * pWeight / 200;
+      // Yük, kas katsayılarına dağıtılır; kısa dinlenme / yüksek tekrar stres vekilini etkiler.
+      const restFactor = 1 + Math.max(0, 120 - restSecs) / 360;
+      const repFactor = e.durationBased ? 1 : 1 + Math.max(0, repCount - 12) * .015;
+      Object.entries(e.muscles).forEach(([muscleId, ratio]) => {
+        muscles[muscleId].load += load * ratio;
+        muscles[muscleId].stressLoad += load * ratio * restFactor * repFactor;
+      });
+      totalLoad += load; measuredLoad += externalLoad; totalKcal += kcal;
+      activeMinutes += active; restMinutes += rest; otherMinutes += other;
+      sets += setCount; if (e.durationBased) holdSeconds += setCount * repCount; else reps += setCount * repCount;
+      details.push({ ...row, exerciseName: e.name, type: e.durationBased ? 'duration' : (e.bwFactor ? 'bodyweight' : 'weighted'), effectiveWeight, volume: load, externalVolume: externalLoad, minutes: active + rest + other, kcal });
+    }
+    MUSCLES.forEach(m => {
+      const item = muscles[m.id];
+      item.percent = totalLoad > 0 ? item.load / totalLoad * 100 : 0;
+      // Stres: açıklanabilir, doğrulanmamış yük-temelli 0–100 heuristiği.
+      item.stress = clamp(100 * (1 - Math.exp(-item.stressLoad / (pWeight * 22))), 0, 100);
+    });
+    const minutes = activeMinutes + restMinutes + otherMinutes;
+    const workload = pWeight > 0 ? totalLoad / pWeight : 0;
+    return {
+      count: rows.length, sets, reps, holdSeconds, hasDuration: holdSeconds>0, volume: totalLoad, externalVolume: measuredLoad,
+      kcal: totalKcal, minutes, activeMinutes, restMinutes, otherMinutes,
+      density: minutes ? totalLoad / minutes : 0,
+      workload,
+      // Bu gösterge tıbbi risk veya toparlanma süresi tahmini değildir.
+      intensity: clamp(100 * (1 - Math.exp(-workload / 52)) * (1 + activeMinutes / Math.max(1, minutes) * .1), 0, 100),
+      details,
+      muscles,
+      sortedMuscles: MUSCLES.map(m => muscles[m.id]).sort((a, b) => b.load - a.load),
+    };
+  }
+  return { MUSCLES, EXERCISES, EXERCISE_BY_ID, BODY_TYPES, DEFAULT_PROFILE, DEFAULT_ROWS, validateProfile, validateRow, calculate };
+});
+
+</script>
+  <script>
+/* KasAtlas Arayüzü — çevrimdışı, tek dosyada çalışabilen istemci uygulaması. */
+(function () {
+  'use strict';
+  const E = window.KasAtlasEngine;
+  if (!E) throw new Error('KasAtlas hesaplama motoru yüklenemedi.');
+  const STORAGE_KEY = 'kasatlas.app.v1';
+  const $ = id => document.getElementById(id);
+  const fmt = (num, digits = 0) => Number(num || 0).toLocaleString('tr-TR', { minimumFractionDigits: 0, maximumFractionDigits: digits });
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+  const clone = x => JSON.parse(JSON.stringify(x));
+  const nameFor = id => E.EXERCISE_BY_ID[id]?.name || id;
+  const uid = () => (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : `ka-${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
+  const firstState = () => ({ profile: clone(E.DEFAULT_PROFILE), rows: clone(E.DEFAULT_ROWS), sessionName: 'Full Body Antrenmanı', demo: true, history: [] });
+  function normalizeRow(row) {
+    if (!row || typeof row !== 'object') return null;
+    const cleaned = { id: typeof row.id === 'string' && row.id.length < 120 ? row.id : uid(), exerciseId: String(row.exerciseId || ''), sets: Number(row.sets), reps: Number(row.reps), weight: Number(row.weight), rest: Number(row.rest) };
+    return E.validateRow(cleaned) ? null : cleaned;
+  }
+  function normalizeProfile(profile) {
+    if (!profile || typeof profile !== 'object') return clone(E.DEFAULT_PROFILE);
+    const result = { name: '', height: Number(profile.height), weight: Number(profile.weight), bodyType: E.BODY_TYPES.includes(profile.bodyType) ? profile.bodyType : E.BODY_TYPES[0] };
+    return E.validateProfile(result) ? clone(E.DEFAULT_PROFILE) : result;
+  }
+  function normalizeSession(item) {
+    if (!item || typeof item !== 'object' || !Array.isArray(item.rows) || !item.rows.length || item.rows.length > 200) return null;
+    const rows = item.rows.map(normalizeRow);
+    if (rows.some(x => !x)) return null;
+    const profile = normalizeProfile(item.profile);
+    const date = new Date(item.date);
+    if (isNaN(date.getTime())) return null;
+    const title = String(item.name || 'Antrenman').slice(0, 72).trim() || 'Antrenman';
+    return { id: typeof item.id === 'string' && item.id.length <= 120 ? item.id : uid(), name: title, date: date.toISOString(), rows, profile };
+  }
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return firstState();
+      const source = JSON.parse(raw);
+      if (!source || typeof source !== 'object') return firstState();
+      const rows = Array.isArray(source.rows) && source.rows.length <= 200 ? source.rows.map(normalizeRow) : [];
+      const sessions = Array.isArray(source.history) ? source.history.slice(0, 500).map(normalizeSession).filter(Boolean) : [];
+      return {
+        profile: normalizeProfile(source.profile), rows: rows.filter(Boolean),
+        sessionName: String(source.sessionName || 'Yeni Antrenman').slice(0, 72),
+        demo: Boolean(source.demo), history: sessions,
+      };
+    } catch (err) { console.warn('Kaydedilmiş veri okunamadı:', err); return firstState(); }
+  }
+  let state = loadState();
+  let analysis = null;
+  let activeView = 'studio';
+  let toastTimer;
+
+  function persist() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); return true; }
+    catch (err) { console.warn(err); toast('Tarayıcı verileri saklayamıyor. JSON yedeği alabilirsin.', true); return false; }
+  }
+  function toast(message, isError = false) {
+    const target = $('toast');
+    target.textContent = message;
+    target.className = `toast show${isError ? ' error' : ''}`;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => target.className = 'toast', 3500);
+  }
+  function refreshAll() {
+    const problem = E.validateProfile(state.profile);
+    if (problem) { toast(problem, true); return; }
+    try { analysis = E.calculate(state.profile, state.rows); }
+    catch (error) { toast(error.message, true); return; }
+    renderMetrics(); renderQueue(); renderMuscles(); renderBody(); renderBalance(); renderInsights(); renderHistory(); renderDemoNotice();
+  }
+  function renderMetrics() {
+    $('metric-volume').textContent = fmt(analysis.volume);
+    $('volume-label').textContent = analysis.hasDuration ? 'MODEL YÜK EŞDEĞERİ' : 'TOPLAM HACİM';
+    $('volume-unit').textContent = analysis.hasDuration ? 'kg-eşd.' : 'kg';
+    $('volume-footnote').textContent = analysis.hasDuration ? 'Statik tutuş: 3 sn = 1 model tekrar eşd.' : 'Ağırlık × tekrar × set';
+    $('metric-kcal').textContent = fmt(analysis.kcal);
+    $('metric-duration').textContent = fmt(analysis.minutes, 1);
+    $('metric-index').textContent = fmt(analysis.intensity);
+    $('row-count').textContent = String(state.rows.length);
+    $('queue-summary').textContent = `${state.rows.length} egzersiz / ${analysis.sets} set / ${analysis.reps} tekrar${analysis.holdSeconds ? ` / ${analysis.holdSeconds} sn statik tutuş` : ''}`;
+  }
+  function renderQueue() {
+    $('exercise-list').innerHTML = state.rows.length ? state.rows.map((row, i) => {
+      const e = E.EXERCISE_BY_ID[row.exerciseId];
+      const detail = analysis.details[i];
+      const title = e?.bwFactor ? 'Ek yük (kg)' : 'Ağırlık (kg)';
+      const repLabel = e?.durationBased ? 'Tutuş (sn/set)' : 'Tekrar';
+      const repMax = e?.durationBased ? 600 : 100;
+      const repMin = e?.durationBased ? 5 : 1;
+      return `<div class="exercise-item" data-row-id="${esc(row.id)}"><div class="exercise-item-top"><span class="exercise-num">${i+1}</span><div><div class="exercise-name">${esc(e.name)}</div><div class="exercise-sub">${esc(e.category)} · ${e.bwFactor ? 'Vücut ağırlığı temelli' : 'Dış ağırlık temelli'}</div></div><button class="exercise-trash" data-remove="${esc(row.id)}" type="button" aria-label="${esc(e.name)} egzersizini sil" title="Egzersizi sil">✕</button></div><div class="exercise-inputs"><label>Set<input aria-label="${esc(e.name)} set" type="number" min="1" max="30" step="1" data-field="sets" value="${row.sets}"></label><label>${repLabel}<input aria-label="${esc(e.name)} ${repLabel}" type="number" min="${repMin}" max="${repMax}" step="1" data-field="reps" value="${row.reps}"></label><label>${title}<input aria-label="${esc(e.name)} ağırlık" type="number" min="0" max="500" step="0.5" data-field="weight" value="${row.weight}"></label><label>Dinlenme (sn)<input aria-label="${esc(e.name)} dinlenme" type="number" min="0" max="900" step="5" data-field="rest" value="${row.rest}"></label></div><div class="item-footer"><span>${e.durationBased ? 'Model eşd. yük' : 'Yük'}: ${fmt(detail.volume)} ${e.durationBased ? 'kg-eşd.' : 'kg'}${e.bwFactor ? ' (tahmini)' : ''}</span><span>≈ ${fmt(detail.kcal, 1)} kcal</span></div></div>`;
+    }).join('') : `<div class="empty-state"><span class="empty-state-icon">＋</span><strong>Liste henüz boş.</strong><span>Yukarıdaki formdan ilk egzersizini ekle.</span></div>`;
+  }
+  function renderMuscles() {
+    const items = analysis.sortedMuscles.filter(m => m.load > 0.00001);
+    $('muscle-list').innerHTML = items.length ? items.map(m => `<div class="muscle-bar"><div class="muscle-bar-header"><strong>${esc(m.name)}</strong><span>%${fmt(m.percent, 1)}</span></div><div class="bar-track" role="progressbar" aria-label="${esc(m.name)} kas katılım payı" aria-valuenow="${fmt(m.percent, 1)}" aria-valuemin="0" aria-valuemax="100"><div class="bar-fill" style="width:${Math.max(0,Math.min(100,m.percent)).toFixed(2)}%"></div></div></div>`).join('') : `<div class="empty-state">Kas dağılımını görmek için egzersiz ekle.</div>`;
+  }
+
+  // 4.2: Yalnızca hesaplama motorunun sunduğu aynı birimdeki göreli kas yüklerini karşılaştırır.
+  // Eşit yükün ideal olduğu veya tek seansın kas gelişimini ölçtüğü varsayılmaz.
+  const BALANCE_PAIRS = [
+    { left:'chest', right:'back', label:'Göğüs – Sırt' },
+    { left:'quads', right:'hamstrings', label:'Ön bacak – Arka bacak' },
+    { left:'biceps', right:'triceps', label:'Biseps – Triseps' },
+    { left:'core', right:'obliques', label:'Karın – Yan karın' },
+    { left:'calves', right:'shins', label:'Baldır – Ön baldır' },
+  ];
+  let balanceScope = 'current';
+  function getBalanceMuscles() {
+    if (balanceScope !== 'history') return { muscles:analysis.muscles, count:analysis.count, source:'current' };
+    // Son 7 kayıt (kayıt tarihi esaslı); güncel taslağa eklenmez, böylece çift sayılmaz.
+    const recent = [...state.history].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,7);
+    if (!recent.length) return { muscles:{}, count:0, source:'history' };
+    const aggregated = Object.fromEntries(E.MUSCLES.map(m=>[m.id,{name:m.name,load:0}]));
+    for(const session of recent) {
+      const sessionMuscles = E.calculate(session.profile,session.rows).muscles;
+      for (const m of E.MUSCLES) aggregated[m.id].load += sessionMuscles[m.id].load;
+    }
+    return { muscles:aggregated, count:recent.length, source:'history' };
+  }
+  function renderBalance() {
+    const list = $('balance-list'), summary = $('balance-summary');
+    const source = getBalanceMuscles();
+    if (!source.count) {
+      summary.innerHTML = source.source === 'history' ? '<strong>Kayıt bulunamadı.</strong> Önce bir antrenmanı kaydet.' : '<strong>Henüz egzersiz yok.</strong> Karşılaştırma için hareket ekle.';
+      list.innerHTML = '';
+      return;
+    }
+    let comparable=0, near=0, oneSided=0;
+    const rows = BALANCE_PAIRS.map(pair => {
+      const first = source.muscles[pair.left], second = source.muscles[pair.right];
+      const a=Math.max(0,first?.load||0), b=Math.max(0,second?.load||0);
+      const sum=a+b, hasA=a>1e-9, hasB=b>1e-9;
+      const pctA=sum>0?a/sum*100:0, pctB=sum>0?b/sum*100:0;
+      let status='', tone='', note='';
+      if (!hasA && !hasB) { status='Veri yok';tone='no-data';note='Bu iki grup için hesaplanan yük yok. Bu, eksiklik ya da güçsüzlük anlamına gelmez.'; }
+      else if (!hasA || !hasB) { oneSided++;status='Tek tarafa odaklı';tone='one-sided'; note=`Bu dönemde ${hasA?first.name:second.name} için model yükü var; diğer grup için yok.`; }
+      else {
+        comparable++;
+        if (Math.min(pctA,pctB)>=40) { near++;status='Yükler yakın';tone='near';note='Bu iki grubun model yük payları birbirine yakın.'; }
+        else { status='Yük farkı var';tone='';const lead=pctA>pctB?first.name:second.name;note=`Bu dönemde ${lead} grubuna daha yüksek model yükü ayrılmış.`; }
+      }
+      return `<article class="balance-pair" data-balance-pair="${pair.left}-${pair.right}"><div class="balance-pair-head"><strong>${esc(pair.label)}</strong><span class="balance-status ${tone}">${status}</span></div><div class="balance-axis"><span>${esc(first?.name||pair.left)}<strong>%${fmt(pctA,1)}</strong></span><span>${esc(second?.name||pair.right)}<strong>%${fmt(pctB,1)}</strong></span></div><div class="balance-track" role="img" aria-label="${esc(pair.label)} yük payları: yüzde ${fmt(pctA,1)} ve yüzde ${fmt(pctB,1)}"><div class="balance-half-a" style="width:${pctA.toFixed(3)}%"></div><div class="balance-half-b" style="width:${pctB.toFixed(3)}%"></div></div><div class="balance-legend"><span>Model yükü: ${fmt(a,0)}</span><span>Model yükü: ${fmt(b,0)}</span></div><p class="balance-tip">${esc(note)}</p></article>`;
+    });
+    summary.innerHTML = `<strong>${source.source==='history'?`Son ${source.count} kayıt`:'Mevcut seans'}</strong><span>${comparable} çiftte iki tarafa da yük var; ${near} çiftin payları %40–%60 aralığında. ${oneSided} çift tek tarafa odaklı.</span><small>Bu eşik yalnızca görsel karşılaştırma kuralıdır; tıbbi veya bilimsel denge sınırı değildir.</small>`;
+    list.innerHTML = rows.join('');
+  }
+
+  function blendColor(c1, c2, t) {
+    const a = c1.match(/\w\w/g).map(s => parseInt(s, 16)), b = c2.match(/\w\w/g).map(s => parseInt(s, 16));
+    return `rgb(${a.map((v,i) => Math.round(v+(b[i]-v)*t)).join(',')})`;
+  }
+  function heatColor(t) {
+    if (t <= 0.33) return blendColor('ffd84d','ffb336', t/0.33);
+    if (t <= 0.66) return blendColor('ffb336','ff7b2c', (t-0.33)/0.33);
+    return blendColor('ff7b2c','e53935', (t-0.66)/0.34);
+  }
+  function renderBody() {
+    const maxLoad = Math.max(0, ...analysis.sortedMuscles.map(m => m.load));
+    document.querySelectorAll('.muscle-shape').forEach(node => {
+      const load = analysis.muscles[node.dataset.muscle]?.load || 0;
+      const ratio = maxLoad ? Math.sqrt(load/maxLoad) : 0;
+      node.style.fill = load <= 0 ? '#3a4654' : heatColor(ratio);
+      const muscle = analysis.muscles[node.dataset.muscle];
+      node.querySelector('title')?.remove();
+      const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+      title.textContent = `${muscle?.name ?? ''}: %${fmt(muscle?.percent,1)} göreli katılım`;
+      node.appendChild(title);
+    });
+  }
+  function renderInsights() {
+    if (!analysis.count) { $('insights').innerHTML = `<div class="empty-state">İçgörüleri görmek için egzersiz ekle.</div>`; return; }
+    const top = analysis.sortedMuscles[0];
+    const stress = [...analysis.sortedMuscles].sort((a,b) => b.stress-a.stress)[0];
+    const topTwo = analysis.sortedMuscles.filter(m => m.load > 0).slice(0,2);
+    const active = analysis.minutes ? analysis.activeMinutes / analysis.minutes * 100 : 0;
+    const desc = [
+      { icon:'◎', title:`Öncelikli kas grubu: ${top.name}`, body:`Tahmini yükün %${fmt(top.percent,1)}’i bu kas grubuna karşılık geliyor. ${topTwo[1] ? `Ardından ${topTwo[1].name} (%${fmt(topTwo[1].percent,1)}) geliyor.` : 'Bu antrenman büyük ölçüde tek kas grubuna odaklanıyor.'}` },
+      { icon:'↗', title:`En yüksek model stres skoru: ${stress.name}`, body:`Stres göstergesi ${fmt(stress.stress)}/100. Set, tekrar/tutuş süresi, yük ve dinlenme bilgileriyle hesaplanan karşılaştırmalı model skorudur; sakatlanma riski anlamına gelmez.` },
+      { icon:'◷', title:`Çalışma / dinlenme oranı`, body:`Seansın yaklaşık %${fmt(active)}’i aktif çalışmaya, ${fmt(analysis.restMinutes,1)} dakikası dinlenmeye ayrılıyor. Tekrar bazlı hareketlerde tekrar başına 3 saniye, Farmer’s Hold için girilen gerçek tutuş süresi kullanılır.` },
+      { icon:'∑', title:'Yükün nasıl hesaplandığı', body: analysis.hasDuration ? `Statik tutuş ${analysis.holdSeconds} sn sürdü; kas dağılımı için 3 saniye = 1 model tekrar eşdeğeri kullanıldı. Gösterilen ${fmt(analysis.volume)} kg-eşd. gerçek kaldırılan hacim değildir.` : analysis.details.some(d => d.type === 'bodyweight') ? `Toplam ${fmt(analysis.volume)} kg tahmini hacmin ${fmt(analysis.externalVolume)} kg’ı dış ağırlıktır. Vücut ağırlığı hareketlerinde açıklanmış etkili yük varsayımı kullanılmıştır.` : `Toplam ${fmt(analysis.volume)} kg dış ağırlık hacmi hesaplandı. İndeks ve kalori sonuçları tahminidir.` },
+    ];
+    $('insights').innerHTML = desc.map(i => `<div class="insight-row"><span class="insight-ic">${i.icon}</span><div><strong>${esc(i.title)}</strong><p>${esc(i.body)}</p></div></div>`).join('');
+  }
+  function renderDemoNotice() { $('demo-notice').style.display = state.demo && activeView === 'studio' ? 'flex' : 'none'; }
+  function showView(view) {
+    if (!['studio','history','method'].includes(view)) return;
+    activeView = view;
+    document.querySelectorAll('[id^="view-"]').forEach(node => node.classList.add('view-hidden'));
+    $(`view-${view}`).classList.remove('view-hidden');
+    document.querySelectorAll('.nav-link').forEach(node => node.classList.toggle('active', node.dataset.nav === view));
+    $('breadcrumb-current').textContent = ({studio:'Analiz Stüdyosu', history:'Antrenman Geçmişi',method:'Model ve Yöntem'})[view];
+    $('sidebar').classList.remove('open');
+    renderDemoNotice();
+    if (view === 'history') renderHistory();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function changeDemo() {
+    state.profile = clone(E.DEFAULT_PROFILE); state.rows = clone(E.DEFAULT_ROWS);
+    state.rows.forEach(row => row.id = uid());
+    state.sessionName = 'Full Body Antrenmanı';state.demo = true;
+    syncProfileInputs(); refreshAll(); persist(); toast('Örnek antrenman yüklendi.');
+  }
+  function syncProfileInputs() {
+    $('profile-height').value = state.profile.height;
+    $('profile-weight').value = state.profile.weight;
+    $('profile-body').value = state.profile.bodyType;
+    $('session-name').value = state.sessionName;
+  }
+  function setField(field, raw) {
+    const previous = state.profile[field];
+    const next = field === 'bodyType' ? raw : Number(raw);
+    state.profile[field] = next;
+    const error = E.validateProfile(state.profile);
+    if (error) { state.profile[field] = previous; syncProfileInputs(); toast(error, true); return; }
+    state.demo = false; refreshAll(); persist();
+  }
+  function addRow(evt) {
+    evt.preventDefault();
+    const row = {
+      id: uid(), exerciseId:$('new-exercise').value,
+      sets:Number($('new-sets').value),reps:Number($('new-reps').value),weight:Number($('new-weight').value),rest:Number($('new-rest').value),
+    };
+    const problem = E.validateRow(row);
+    if (problem) { toast(problem, true); return; }
+    if (state.rows.length >= 150) { toast('Bir antrenmanda en fazla 150 hareket olabilir.',true); return; }
+    state.rows.push(row);state.demo = false;refreshAll();persist();toast(`${nameFor(row.exerciseId)} eklendi.`);
+  }
+  function modifyRow(event) {
+    const input = event.target.closest('input[data-field]');
+    if (!input) return;
+    const item = input.closest('[data-row-id]');
+    const row = state.rows.find(x => x.id === item?.dataset.rowId);
+    if (!row) return;
+    const field = input.dataset.field;
+    const old = row[field];row[field] = Number(input.value);
+    const error = E.validateRow(row);
+    if (error) { row[field] = old;toast(error,true);input.value = old;return; }
+    state.demo=false;refreshAll();persist();
+  }
+  function saveSession() {
+    if (!state.rows.length) { toast('Kaydetmek için önce egzersiz ekle.',true);return; }
+    if (state.history.length >= 500) { toast('500 kayıt sınırına ulaştın; JSON yedeği alıp kayıtları düzenle.',true);return; }
+    const name = (state.sessionName.trim() || 'İsimsiz Antrenman').slice(0,72);
+    state.history.unshift({id:uid(),name,date:new Date().toISOString(),profile:clone(state.profile),rows:clone(state.rows)});
+    state.demo=false;const stored=persist();refreshAll();toast(stored ? 'Antrenmanın geçmişe kaydedildi.' : 'Tarayıcı kayıt saklayamadı. JSON yedeği al.', !stored);
+  }
+  function niceDate(value) {
+    const d = new Date(value);
+    return isNaN(+d) ? 'Bilinmeyen tarih' : d.toLocaleString('tr-TR',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  }
+  function renderHistory() {
+    const history = [...state.history].sort((a,b) => new Date(b.date)-new Date(a.date));
+    const derived = history.map(s => ({ ...s, computed: E.calculate(s.profile,s.rows) }));
+    const total = derived.reduce((a,s) => a+s.computed.volume,0);
+    const avg = derived.length ? derived.reduce((a,s) => a+s.computed.kcal,0)/derived.length:0;
+    $('history-stats').innerHTML = [
+      ['KAYITLI ANTRENMAN',String(derived.length)],[derived.some(s=>s.computed.hasDuration) ? 'TOPLAM MODEL YÜKÜ' : 'TOPLAM ANTRENMAN HACMİ',`${fmt(total)} ${derived.some(s=>s.computed.hasDuration)?'kg-eşd.':'kg'}`],['ORTALAMA KALORİ TAHMİNİ',`${fmt(avg)} kcal`],
+    ].map(([k,v])=>`<div class="history-mini"><span>${k}</span><strong>${v}</strong></div>`).join('');
+    $('history-count').textContent = `${derived.length} kayıt`;
+    $('history-list').innerHTML = derived.length ? derived.map(s => `<div class="history-item"><div><div class="history-item-title">${esc(s.name)}</div><div class="history-item-meta"><span>◷ ${esc(niceDate(s.date))}</span><span>▦ ${s.rows.length} hareket</span><span>◈ ${fmt(s.computed.volume)} ${s.computed.hasDuration ? 'kg-eşd.' : 'kg'}</span><span>♨ ≈ ${fmt(s.computed.kcal)} kcal</span></div></div><div class="history-item-actions"><button type="button" class="small-btn" data-load-session="${esc(s.id)}">Aç</button><button type="button" class="small-btn danger" data-delete-session="${esc(s.id)}">Sil</button></div></div>`).join('') : `<div class="empty-state"><span class="empty-state-icon">◷</span><strong>Henüz kayıt bulunmuyor.</strong><span>Analiz Stüdyosu’nda “Antrenmanı Kaydet” butonunu kullan.</span></div>`;
+    const last7 = derived.slice(0,7).reverse();
+    const max = Math.max(1,...last7.map(s=>s.computed.volume));
+    $('history-chart').innerHTML = last7.length ? last7.map(s => `<div class="chart-column"><span class="chart-value">${fmt(s.computed.volume)}</span><div class="chart-bar" style="height:${Math.max(4,Math.round(s.computed.volume/max*145))}px" title="${esc(s.name)}: ${fmt(s.computed.volume)} ${s.computed.hasDuration ? 'kg-eşd.' : 'kg'}"></div><span class="chart-label">${new Date(s.date).toLocaleDateString('tr-TR',{day:'2-digit',month:'2-digit'})}</span></div>`).join('') : `<div class="empty-state" style="width:100%;align-self:center">Grafik için kayıtlı antrenman gerekli.</div>`;
+  }
+  function downloadFile(name, content, type) {
+    const blob = new Blob([content],{type});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');link.href=url;link.download=name;document.body.appendChild(link);link.click();link.remove();
+    setTimeout(() => URL.revokeObjectURL(url),4000);
+  }
+  function exportJSON() {
+    downloadFile('KasAtlas_Yedek.json',JSON.stringify({app:'KasAtlas',version:1,exportDate:new Date().toISOString(),sessions:state.history},null,2),'application/json;charset=utf-8');
+    toast('JSON yedeği hazırlandı.');
+  }
+  function csvCell(x) { return `"${String(x ?? '').replace(/"/g,'""')}"`; }
+  function exportCSV() {
+    const header = ['Tarih','Antrenman','Egzersiz','Set','Tekrar / tutuş saniyesi','Ölçü birimi','Dış ağırlık (kg)','Dinlenme (sn)','Kilo (kg)','Boy (cm)','Vücut tipi','Model hacmi (kg-tekrar eşd.)','Kalori (kcal, tahmini)','Seans süresi (dk)'];
+    const lines = [header.map(csvCell).join(';')];
+    for (const s of state.history) {
+      const result = E.calculate(s.profile,s.rows);
+      for (const detail of result.details) {
+        lines.push([s.date,s.name,detail.exerciseName,detail.sets,detail.reps,detail.type === 'duration' ? 'saniye' : 'tekrar',detail.weight,detail.rest,s.profile.weight,s.profile.height,s.profile.bodyType,detail.volume,detail.kcal,result.minutes].map(csvCell).join(';'));
+      }
+    }
+    downloadFile('KasAtlas_Antrenmanlar.csv','\uFEFF'+lines.join('\r\n'),'text/csv;charset=utf-8');
+    toast('CSV dosyası oluşturuldu.');
+  }
+  function importJSON(event) {
+    const file = event.target.files?.[0]; if (!file) return;
+    if (file.size > 5*1024*1024) { toast('Yedek dosyası 5 MB sınırını aşıyor.',true);event.target.value='';return; }
+    const reader = new FileReader();
+    reader.onload=() => {
+      try {
+        const data=JSON.parse(String(reader.result));
+        if (data.app !== 'KasAtlas' || data.version !== 1 || !Array.isArray(data.sessions) || data.sessions.length>500) throw new Error('Bu, desteklenen bir KasAtlas v1 yedeği değil.');
+        const incoming=data.sessions.map(normalizeSession);
+        if (incoming.some(x=>!x)) throw new Error('Yedekte geçersiz antrenman bilgisi bulunuyor.');
+        const known=new Set(state.history.map(s=>s.id));let added=0;
+        for (const session of incoming) if (!known.has(session.id) && state.history.length<500) {state.history.push(session);known.add(session.id);added++;}
+        state.history.sort((a,b)=>new Date(b.date)-new Date(a.date));
+        persist();refreshAll();toast(`${added} yeni antrenman içe aktarıldı.`);
+      }catch(err){toast(`İçe aktarma başarısız: ${err.message}`,true);}
+      finally{event.target.value='';}
+    };
+    reader.onerror=()=>{toast('Dosya okunamadı.',true);event.target.value='';};
+    reader.readAsText(file,'utf-8');
+  }
+  function loadHistorySession(id) {
+    const session=state.history.find(x=>x.id===id);
+    if(!session)return;
+    state.profile=clone(session.profile);state.rows=clone(session.rows).map(r=>({...r,id:uid()}));state.sessionName=session.name;state.demo=false;
+    syncProfileInputs();refreshAll();persist();showView('studio');toast('Kayıt analiz ekranına yüklendi.');
+  }
+  function deleteHistorySession(id) {
+    const session=state.history.find(x=>x.id===id);if(!session)return;
+    if (!window.confirm(`“${session.name}” adlı antrenman kaydı silinsin mi?`))return;
+    state.history=state.history.filter(x=>x.id!==id);persist();renderHistory();toast('Kayıt silindi.');
+  }
+  function updateExerciseHint() {
+    const e=E.EXERCISE_BY_ID[$('new-exercise').value];
+    if(!e)return;
+    $('weight-label').textContent=e.bwFactor?'Ek yük (kg)':'Ağırlık (kg)';
+    $('reps-label').textContent=e.durationBased?'Tutuş süresi (sn/set)':'Tekrar';
+    $('new-reps').min=e.durationBased?'5':'1';
+    $('new-reps').max=e.durationBased?'600':'100';
+    $('new-reps').value=e.durationBased?'30':($('new-reps').value==='30'?'10':$('new-reps').value);
+    $('weight-hint').textContent=e.bwFactor?`Bu vücut ağırlığı hareketinde etkili yük ≈ vücut kilonun %${Math.round(e.bwFactor*100)}’ü + ek ağırlık. Ek yük yoksa 0 gir.`:e.durationBased?'Farmer’s Hold: iki elde taşınan toplam dış ağırlığı (kg) ve her setin tutuş süresini (sn) gir. 3 sn = 1 model tekrar eşdeğeri; fiziksel kaldırış hacmi değildir.':'Ağırlık, kullanılan toplam dış yükü ifade eder. Ağırlık 0’dan büyük olmalı.';
+    $('new-weight').value=e.bwFactor?'0':($('new-weight').value==='0'?'40':$('new-weight').value);
+  }
+  function init() {
+    const categories=[...new Set(E.EXERCISES.map(e=>e.category))];
+    $('new-exercise').innerHTML=categories.map(cat=>`<optgroup label="${esc(cat)}">${E.EXERCISES.filter(e=>e.category===cat).map(e=>`<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('')}</optgroup>`).join('');
+    $('new-exercise').value='bench';updateExerciseHint();
+    $('balance-scope').addEventListener('change', e=>{ balanceScope=e.target.value==='history'?'history':'current'; renderBalance(); });
+    syncProfileInputs();
+    $('new-exercise').addEventListener('change',updateExerciseHint);
+    $('exercise-form').addEventListener('submit',addRow);
+    $('profile-height').addEventListener('change',e=>setField('height',e.target.value));
+    $('profile-weight').addEventListener('change',e=>setField('weight',e.target.value));
+    $('profile-body').addEventListener('change',e=>setField('bodyType',e.target.value));
+    $('session-name').addEventListener('input',e=>{state.sessionName=e.target.value.slice(0,72);persist();});
+    $('exercise-list').addEventListener('change',modifyRow);
+    $('exercise-list').addEventListener('click',e=>{
+      const target=e.target.closest('[data-remove]'); if(!target)return;
+      state.rows=state.rows.filter(row=>row.id!==target.dataset.remove);
+      state.demo=false;refreshAll();persist();toast('Egzersiz çıkarıldı.');
+    });
+    $('save-session').addEventListener('click',saveSession);
+    $('print-report').addEventListener('click',()=>window.print());
+    $('load-demo').addEventListener('click',()=>{if(state.rows.length&&!window.confirm('Mevcut antrenman taslağını örnek veriyle değiştirmek istiyor musun?'))return;changeDemo();});
+    $('clear-rows').addEventListener('click',()=>{if(!state.rows.length)return;if(!window.confirm('Listedeki tüm egzersizler kaldırılsın mı? (Kaydedilen geçmiş silinmez.)'))return;state.rows=[];state.demo=false;refreshAll();persist();toast('Taslak temizlendi.');});
+    $('scroll-results').addEventListener('click',()=>$('result-section').scrollIntoView({behavior:'smooth',block:'start'}));
+    $('export-csv').addEventListener('click',exportCSV);
+    $('export-json').addEventListener('click',exportJSON);
+    $('import-json').addEventListener('change',importJSON);
+    $('history-list').addEventListener('click',e=>{
+      const load=e.target.closest('[data-load-session]');if(load){loadHistorySession(load.dataset.loadSession);return;}
+      const del=e.target.closest('[data-delete-session]');if(del)deleteHistorySession(del.dataset.deleteSession);
+    });
+    $('menu-toggle').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
+    document.addEventListener('click',e=>{
+      const nav=e.target.closest('[data-nav]');if(nav){showView(nav.dataset.nav);return;}
+      if(e.target.closest('[data-dismiss-demo]')){state.demo=false;renderDemoNotice();persist();}
+      if(window.innerWidth<=850&&!e.target.closest('#sidebar')&&!e.target.closest('#menu-toggle'))$('sidebar').classList.remove('open');
+    });
+    refreshAll();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+</script>
+</body>
+</html>

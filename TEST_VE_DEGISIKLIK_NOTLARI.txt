@@ -1,0 +1,25 @@
+KASATLAS V4.2 — KAS GRUBU DENGE ANALİZİ
+
+Yeni özellikler:
+- Mevcut antrenman ve tarih sırasına göre son 7 kayıtlı antrenmanı ayrı ayrı inceleme.
+- 5 eşleşme: göğüs-sırt, ön bacak-arka bacak, biseps-triseps, karın-yan karın, baldır-ön baldır.
+- Her eşleşme için model kas yükleri, ikili grup içindeki yüzde payları ve açıklama.
+- Her iki gruba yük yoksa Veri Yok, tek tarafta varsa Tek Tarafa Odaklı.
+- Her iki grupta da pozitif yük varken, 40–60 ikili pay aralığı yalnızca görsel olarak 'Yükler Yakın' etiketlenir. Bu bilimsel hedef değildir.
+- Son 7 kayıt toplanırken açık taslak eklenmez, aynı veriler iki kez sayılmaz.
+- V4.1 antrenman hesaplama motoru korunmuştur (yorum satırındaki sürüm numarası dışında değişiklik yok).
+
+Testler:
+- 88 hareket menüde.
+- Yeni bölümde 5 eşleşme ve canlı render.
+- Boş antrenman / kayıt yok durumu.
+- Tek kas (leg extension) için 100/0 gösterimi.
+- İki eşit izole hareket için 50/50 gösterimi.
+- Kayıtlı seans ile değiştirilmiş mevcut taslağın birbirinden ayrılması.
+- Kaydetme ve geçmişten tekrar açma.
+- Mobil ekran 390px genişlikte yatay taşma yapmıyor.
+- Tarayıcıda JS hatası gözlenmedi.
+- JS sözdizimi kontrolü başarılı.
+
+Sınırlar:
+Bu bir kural tabanlı matematiksel karşılaştırmadır, kuvvet testi, EMG veya kas sağlığı teşhisi değildir. Eşitlik bir antrenman zorunluluğu değildir. Farmer's Hold eşdeğeri gerçek kaldırış hacmi değildir.
